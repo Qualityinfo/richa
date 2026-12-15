@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+  overflow: hidden;
+  touch-action: none;
+  font-family: 'Press Start 2P', monospace;
+}
+
+#app {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+#game-canvas {
+  width: min(98vw, calc(96dvh * 16 / 9));
+  height: auto;
+  max-height: 96dvh;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #334155;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 18px rgba(56, 189, 248, 0.2);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #090d16;
+  touch-action: none;
+}
+
+/* Top utility bar */
+#mobile-top-bar {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  z-index: 30;
+}
+
+.util-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(148, 163, 184, 0.55);
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+
+.util-btn:active {
+  transform: scale(0.93);
+  border-color: #fde047;
+}
+
+/* Touch Controls Container — visible on touch screens or when toggled on */
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 max(16px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+body.touch-enabled #touch-controls {
+  display: flex;
+}
+
+@media (pointer: coarse), (max-width: 920px) {
+  #touch-controls {
+    display: flex;
+  }
+
+  #game-canvas {
+    width: 100vw;
+    max-height: 100dvh;
+    border: none;
+  }
+}
+
+/* Portrait phone layout: canvas at top, big ergonomic controls below */
+@media (orientation: portrait) and (max-width: 768px) {
+  #stage-wrap {
+    align-items: flex-start;
+    padding-top: 44px;
+  }
+
+  #touch-controls {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Left Virtual Analog Joystick */
+#joystick-zone {
+  pointer-events: auto;
+  width: 154px;
+  height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+#joystick-base {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(30, 41, 59, 0.58) 0%,
+    rgba(15, 23, 42, 0.82) 70%,
+    rgba(56, 189, 248, 0.22) 100%
+  );
+  border: 3px solid rgba(148, 163, 184, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(56, 189, 248, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joy-ring {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+#joystick-knob {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f8fafc 0%, #38bdf8 48%, #0369a1 100%);
+  border: 3px solid #0f172a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 14px rgba(56, 189, 248, 0.55);
+  transform: translate3d(0, 0, 0);
+  transition: box-shadow 0.08s ease;
+  pointer-events: none;
+}
+
+#joystick-base.active {
+  border-color: #38bdf8;
+}
+
+#joystick-base.active #joystick-knob {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 22px rgba(250, 204, 21, 0.85);
+}
+
+/* Right Arcade Attack Buttons with Punch & Kick Icons */
+#attack-zone {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  touch-action: none;
+}
+
+.atk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 68px);
+  grid-template-rows: repeat(2, 68px);
+  gap: 12px;
+}
+
+.atk-btn {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+  transition: transform 0.06s ease, filter 0.08s ease;
+  opacity: 0.9;
+}
+
+.atk-btn:active,
+.atk-btn.pressed {
+  transform: scale(0.9);
+  filter: brightness(1.25);
+  opacity: 1;
+}
+
+.atk-icon {
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.atk-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6.5px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px #000;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+/* Punch Buttons (Warm Yellow / Red) */
+.atk-lp {
+  background: radial-gradient(circle at 30% 25%, #fde047 0%, #eab308 65%, #a16207 100%);
+  color: #fffbeb;
+}
+
+.atk-hp {
+  background: radial-gradient(circle at 30% 25%, #fb7185 0%, #ef4444 65%, #991b1b 100%);
+  color: #fff1f2;
+}
+
+/* Kick Buttons (Cool Cyan / Purple) */
+.atk-lk {
+  background: radial-gradient(circle at 30% 25%, #38bdf8 0%, #0284c7 65%, #075985 100%);
+  color: #f0f9ff;
+}
+
+.atk-hk {
+  background: radial-gradient(circle at 30% 25%, #c084fc 0%, #9333ea 65%, #581c87 100%);
+  color: #faf5ff;
+}
+
+/* Special Button */
+.atk-sp {
+  width: 60px;
+  height: 44px;
+  border-radius: 22px;
+  flex-direction: row;
+  gap: 4px;
+  background: radial-gradient(circle at 30% 25%, #fde047 0%, #f97316 70%, #b91c1c 100%);
+  color: #ffffff;
+  border-color: #fde047;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.atk-sp .atk-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.atk-sp .atk-tag {
+  font-size: 7px;
+}
+
+@media (max-height: 460px) {
+  #joystick-zone {
+    width: 126px;
+    height: 126px;
+  }
+  #joystick-base {
+    width: 110px;
+    height: 110px;
+  }
+  #joystick-knob {
+    width: 46px;
+    height: 46px;
+  }
+  .atk-grid {
+    grid-template-columns: repeat(2, 56px);
+    grid-template-rows: repeat(2, 56px);
+    gap: 8px;
+  }
+  .atk-btn {
+    width: 56px;
+    height: 56px;
+  }
+  .atk-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
