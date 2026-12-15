@@ -687,15 +687,15 @@ export class ArcadeRenderer {
 
     // Combo Callouts
     if (p1.comboCount >= 2) {
-      this.drawText(`${p1.comboCount} HITS!`, 110, 122, 20, '#fde047', 'left', '#000', 5);
+      this.drawText(`${p1.comboCount} HITS!`, 110, 146, 20, '#fde047', 'left', '#000', 5);
     }
     if (p2.comboCount >= 2) {
-      this.drawText(`${p2.comboCount} HITS!`, STAGE_WIDTH - 110, 122, 20, '#38bdf8', 'right', '#000', 5);
+      this.drawText(`${p2.comboCount} HITS!`, STAGE_WIDTH - 110, 146, 20, '#38bdf8', 'right', '#000', 5);
     }
 
-    // Bottom Special Meters
-    this.drawSpecialMeter(p1, 34, STAGE_HEIGHT - 36, 260, 16, true, tick);
-    this.drawSpecialMeter(p2, STAGE_WIDTH - 34 - 260, STAGE_HEIGHT - 36, 260, 16, false, tick);
+    // Top-HUD Special Meters (placed cleanly under HP bars so mobile analog stick & buttons never cover them!)
+    this.drawSpecialMeter(p1, 34, 86, 236, 13, true, tick);
+    this.drawSpecialMeter(p2, STAGE_WIDTH - 34 - 236, 86, 236, 13, false, tick);
 
     // Training Mode Input History + Hint
     if (sim.mode === 'training') {
@@ -846,12 +846,12 @@ export class ArcadeRenderer {
     ctx.lineWidth = 2;
     ctx.strokeRect(x, y, w, h);
 
-    const label = ready ? 'ESPECIAL PRONTO! ↓↘→+ATK' : `ESPECIAL ${Math.floor(f.meter)}%`;
+    const label = ready ? 'ESPECIAL PRONTO!' : `ESP ${Math.floor(f.meter)}%`;
     this.drawText(
       label,
-      isP1 ? x + 6 : x + w - 6,
-      y - 10,
-      8,
+      isP1 ? x + 4 : x + w - 4,
+      y + h + 11,
+      7,
       ready ? '#fde047' : '#e2e8f0',
       isP1 ? 'left' : 'right',
       '#000',

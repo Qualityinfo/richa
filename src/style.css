@@ -50,24 +50,25 @@ body {
   touch-action: none;
 }
 
-/* Top utility bar */
+/* Top utility bar — stays clear of HP bars & touch controls */
 #mobile-top-bar {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
   z-index: 30;
 }
 
 .util-btn {
   font-family: 'Press Start 2P', monospace;
-  font-size: 9px;
+  font-size: 8px;
   color: #f8fafc;
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(15, 23, 42, 0.8);
   border: 2px solid rgba(148, 163, 184, 0.55);
   border-radius: 8px;
-  padding: 7px 10px;
+  padding: 6px 9px;
   cursor: pointer;
   backdrop-filter: blur(4px);
   transition: transform 0.08s ease, border-color 0.12s ease;
@@ -76,6 +77,30 @@ body {
 .util-btn:active {
   transform: scale(0.93);
   border-color: #fde047;
+}
+
+.install-btn {
+  display: none;
+  background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
+  border-color: #fef08a;
+  color: #090d16;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+
+.install-btn.visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (pointer: coarse) and (orientation: landscape), (max-height: 520px) {
+  /* Move utility bar to bottom-center between analog stick and attack buttons so top HP bars stay 100% clear */
+  #mobile-top-bar {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+  }
 }
 
 /* Touch Controls Container — visible on touch screens or when toggled on */
