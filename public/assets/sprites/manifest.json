@@ -631,180 +631,180 @@
     }
   },
   "goku": {
-    "idle_1": {
-      "src": "./assets/sprites/goku/idle_1.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "idle_2": {
-      "src": "./assets/sprites/goku/idle_2.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
     "walk_1": {
       "src": "./assets/sprites/goku/walk_1.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 142,
+      "h": 171,
+      "anchorX": 84,
+      "footY": 170
     },
     "walk_2": {
       "src": "./assets/sprites/goku/walk_2.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 139,
+      "h": 169,
+      "anchorX": 79,
+      "footY": 168
     },
     "walk_3": {
       "src": "./assets/sprites/goku/walk_3.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 139,
+      "h": 171,
+      "anchorX": 79,
+      "footY": 170
     },
     "walk_4": {
       "src": "./assets/sprites/goku/walk_4.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 142,
+      "h": 172,
+      "anchorX": 82,
+      "footY": 171
     },
     "walk_5": {
       "src": "./assets/sprites/goku/walk_5.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 139,
+      "h": 169,
+      "anchorX": 79,
+      "footY": 168
     },
     "walk_6": {
       "src": "./assets/sprites/goku/walk_6.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "jump": {
-      "src": "./assets/sprites/goku/jump.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 139,
+      "h": 170,
+      "anchorX": 78,
+      "footY": 169
     },
     "crouch": {
       "src": "./assets/sprites/goku/crouch.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "guard": {
-      "src": "./assets/sprites/goku/guard.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "crouch_guard": {
-      "src": "./assets/sprites/goku/crouch_guard.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "hit": {
-      "src": "./assets/sprites/goku/hit.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "ko": {
-      "src": "./assets/sprites/goku/ko.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "victory": {
-      "src": "./assets/sprites/goku/victory.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "light_punch": {
-      "src": "./assets/sprites/goku/light_punch.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "heavy_punch": {
-      "src": "./assets/sprites/goku/heavy_punch.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "light_kick": {
-      "src": "./assets/sprites/goku/light_kick.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
-    },
-    "heavy_kick": {
-      "src": "./assets/sprites/goku/heavy_kick.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 135,
+      "h": 169,
+      "anchorX": 71,
+      "footY": 168
     },
     "crouch_punch": {
       "src": "./assets/sprites/goku/crouch_punch.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 147,
+      "h": 168,
+      "anchorX": 74,
+      "footY": 167
     },
     "crouch_kick": {
       "src": "./assets/sprites/goku/crouch_kick.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 154,
+      "h": 165,
+      "anchorX": 73,
+      "footY": 164
+    },
+    "jump": {
+      "src": "./assets/sprites/goku/jump.png",
+      "w": 141,
+      "h": 148,
+      "anchorX": 75,
+      "footY": 147
     },
     "jump_punch": {
       "src": "./assets/sprites/goku/jump_punch.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 147,
+      "h": 144,
+      "anchorX": 78,
+      "footY": 143
     },
     "jump_kick": {
       "src": "./assets/sprites/goku/jump_kick.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 144,
+      "h": 156,
+      "anchorX": 72,
+      "footY": 155
+    },
+    "guard": {
+      "src": "./assets/sprites/goku/guard.png",
+      "w": 144,
+      "h": 172,
+      "anchorX": 80,
+      "footY": 171
+    },
+    "crouch_guard": {
+      "src": "./assets/sprites/goku/crouch_guard.png",
+      "w": 141,
+      "h": 146,
+      "anchorX": 76,
+      "footY": 145
+    },
+    "hit": {
+      "src": "./assets/sprites/goku/hit.png",
+      "w": 164,
+      "h": 167,
+      "anchorX": 76,
+      "footY": 166
+    },
+    "light_punch": {
+      "src": "./assets/sprites/goku/light_punch.png",
+      "w": 153,
+      "h": 162,
+      "anchorX": 81,
+      "footY": 161
+    },
+    "heavy_punch": {
+      "src": "./assets/sprites/goku/heavy_punch.png",
+      "w": 153,
+      "h": 156,
+      "anchorX": 80,
+      "footY": 155
+    },
+    "light_kick": {
+      "src": "./assets/sprites/goku/light_kick.png",
+      "w": 150,
+      "h": 171,
+      "anchorX": 76,
+      "footY": 170
+    },
+    "idle_1": {
+      "src": "./assets/sprites/goku/idle_1.png",
+      "w": 144,
+      "h": 172,
+      "anchorX": 80,
+      "footY": 171
+    },
+    "idle_2": {
+      "src": "./assets/sprites/goku/idle_2.png",
+      "w": 142,
+      "h": 171,
+      "anchorX": 84,
+      "footY": 170
+    },
+    "heavy_kick": {
+      "src": "./assets/sprites/goku/heavy_kick.png",
+      "w": 150,
+      "h": 171,
+      "anchorX": 76,
+      "footY": 170
     },
     "special_1": {
       "src": "./assets/sprites/goku/special_1.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 141,
+      "h": 146,
+      "anchorX": 76,
+      "footY": 145
     },
     "special_2": {
       "src": "./assets/sprites/goku/special_2.png",
-      "w": 80,
-      "h": 166,
-      "anchorX": 41,
-      "footY": 165
+      "w": 153,
+      "h": 156,
+      "anchorX": 80,
+      "footY": 155
+    },
+    "ko": {
+      "src": "./assets/sprites/goku/ko.png",
+      "w": 164,
+      "h": 167,
+      "anchorX": 76,
+      "footY": 166
+    },
+    "victory": {
+      "src": "./assets/sprites/goku/victory.png",
+      "w": 144,
+      "h": 172,
+      "anchorX": 80,
+      "footY": 171
     }
   }
 }
