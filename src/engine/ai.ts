@@ -139,7 +139,10 @@ export class CpuAI {
     // Fire special if meter full & good range
     if (this.wantSpecial && me.meter >= 100 && me.y === 0) {
       if (
-        (me.config.id === 'kenji' || me.config.id === 'lula' || me.config.id === 'goku') &&
+        (me.config.id === 'kenji' ||
+          me.config.id === 'lula' ||
+          me.config.id === 'goku' ||
+          me.config.id === 'khazan') &&
         dist > 140
       ) {
         this.wantSpecial = false;

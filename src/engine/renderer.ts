@@ -583,6 +583,7 @@ export class ArcadeRenderer {
     const sprite = this.assets.vfx[`${p.spritePrefix}_${frameIdx}`];
     const dir = Math.sign(p.vx) || 1;
     const isImposto = p.spritePrefix === 'imposto';
+    const isCrimson = p.spritePrefix === 'crimson';
 
     if (sprite) {
       // Subtle ambient energy halo behind the crisp pixel sprite
@@ -590,6 +591,9 @@ export class ArcadeRenderer {
       if (isImposto) {
         grad.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
         grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      } else if (isCrimson) {
+        grad.addColorStop(0, 'rgba(244, 63, 94, 0.65)');
+        grad.addColorStop(1, 'rgba(88, 28, 135, 0)');
       } else {
         grad.addColorStop(0, 'rgba(125, 211, 252, 0.55)');
         grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
@@ -1014,30 +1018,35 @@ export class ArcadeRenderer {
       3
     );
 
-    // Fighter buttons (4 fighters: KENJI, KURO, LULA, GOKU!)
-    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku'];
+    // Fighter buttons (5 fighters in crisp 3+2 arcade grid!)
+    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan'];
     roster.forEach((fid, idx) => {
-      const boxW = 68;
-      const gap = 6;
-      const totalW = roster.length * boxW + (roster.length - 1) * gap;
-      const bx = Math.round(cx - totalW / 2 + idx * (boxW + gap));
-      const by = 122;
+      const boxW = 90;
+      const boxH = 44;
+      const gapX = 8;
+      const gapY = 8;
+      const isRow2 = idx >= 3;
+      const rowCols = isRow2 ? 2 : 3;
+      const colInRow = isRow2 ? idx - 3 : idx;
+      const rowW = rowCols * boxW + (rowCols - 1) * gapX;
+      const bx = Math.round(cx - rowW / 2 + colInRow * (boxW + gapX));
+      const by = isRow2 ? 116 + boxH + gapY : 116;
       const isP1 = p1Id === fid;
       const isP2 = p2Id === fid;
       ctx.save();
       ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
-      ctx.fillRect(bx, by, boxW, 70);
+      ctx.fillRect(bx, by, boxW, boxH);
       ctx.strokeStyle = isP1 ? '#fde047' : isP2 ? '#38bdf8' : '#475569';
       ctx.lineWidth = isP1 || isP2 ? 3 : 2;
-      ctx.strokeRect(bx, by, boxW, 70);
+      ctx.strokeRect(bx, by, boxW, boxH);
       ctx.restore();
 
-      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 26, 9, '#ffffff', 'center', '#000', 3);
+      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 16, 9, '#ffffff', 'center', '#000', 3);
       this.drawText(
         isP1 && isP2 ? 'P1/P2' : isP1 ? 'P1' : isP2 ? 'P2' : '',
         bx + boxW / 2,
-        by + 50,
-        8,
+        by + 33,
+        7,
         isP1 ? '#fde047' : '#38bdf8',
         'center',
         '#000',

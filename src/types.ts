@@ -1,4 +1,4 @@
-export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku';
+export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan';
 export type ArenaId = 'dojo' | 'rooftop';
 export type GameMode = 'cpu' | 'versus' | 'training';
 export type ScreenState = 'title' | 'select' | 'vs' | 'fight' | 'result';
@@ -197,7 +197,7 @@ export interface FighterRuntime {
 export interface Projectile {
   id: number;
   ownerSlot: 0 | 1;
-  spritePrefix: 'hadou' | 'imposto';
+  spritePrefix: 'hadou' | 'imposto' | 'crimson';
   x: number;
   y: number;
   vx: number;

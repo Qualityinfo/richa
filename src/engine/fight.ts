@@ -781,21 +781,22 @@ export class FightSimulation {
 
   private spawnProjectile(f: FighterRuntime, move: MoveData): void {
     const isImposto = f.config.id === 'lula';
+    const isCrimson = f.config.id === 'khazan';
     this.projectiles.push({
       id: this.nextProjectileId++,
       ownerSlot: f.slot,
-      spritePrefix: isImposto ? 'imposto' : 'hadou',
-      x: f.x + f.facing * (isImposto ? 90 : 72),
+      spritePrefix: isImposto ? 'imposto' : isCrimson ? 'crimson' : 'hadou',
+      x: f.x + f.facing * (isImposto ? 90 : 76),
       y: FLOOR_Y + f.y - 114,
-      vx: f.facing * (isImposto ? 9.5 : 10.5),
-      radius: isImposto ? 42 : 28,
+      vx: f.facing * (isImposto ? 9.5 : isCrimson ? 11.2 : 10.5),
+      radius: isImposto ? 42 : 30,
       damage: move.damage,
       chipDamage: move.chipDamage,
       hitstun: move.hitstun,
       blockstun: move.blockstun,
       hitstop: move.hitstop,
       pushback: move.pushback,
-      color: isImposto ? '#facc15' : '#38bdf8',
+      color: isImposto ? '#facc15' : isCrimson ? '#f43f5e' : '#38bdf8',
       age: 0,
       active: true,
     });
@@ -892,8 +893,9 @@ export class FightSimulation {
 
       if (p.age % 2 === 0) {
         const isImposto = p.spritePrefix === 'imposto';
+        const isCrimson = p.spritePrefix === 'crimson';
         this.particles.push({
-          x: p.x - Math.sign(p.vx) * (isImposto ? 64 : 14),
+          x: p.x - Math.sign(p.vx) * (isImposto ? 64 : 16),
           y: p.y + (Math.random() - 0.5) * 32,
           vx: -Math.sign(p.vx) * (1 + Math.random() * 2.5),
           vy: (Math.random() - 0.5) * 2,
@@ -902,6 +904,10 @@ export class FightSimulation {
             ? Math.random() < 0.5
               ? '#facc15'
               : '#ef4444'
+            : isCrimson
+            ? Math.random() < 0.5
+              ? '#f43f5e'
+              : '#581c87'
             : Math.random() < 0.5
             ? '#e0f2fe'
             : '#38bdf8',
