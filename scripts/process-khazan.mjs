@@ -152,21 +152,25 @@ const sheets = [
     file: 'caminhadas.jpeg',
     poses: ['walk_1', 'walk_2', 'walk_3', 'walk_4', 'walk_5', 'walk_6'],
     torsoAnchor: true,
+    scaleMult: 1.0,
   },
   {
     file: 'socos_e_chutes.jpeg',
     poses: ['crouch', 'crouch_punch', 'crouch_kick', 'jump', 'jump_punch', 'jump_kick'],
     torsoAnchor: false,
+    scaleMult: 0.96,
   },
   {
     file: 'socos_e_hit.jpeg',
     poses: ['idle_1', 'guard', 'hit', 'light_punch', 'heavy_punch', 'light_kick'],
-    torsoAnchor: false,
+    torsoAnchor: true,
+    scaleMult: 0.955,
   },
   {
     file: 'soltando_poder.jpeg',
-    poses: ['idle_2', 'heavy_kick', 'special_1', 'special_2', 'ko', 'victory'],
+    poses: ['_unused_idle', 'heavy_kick', 'special_1', 'special_2', 'ko', 'victory'],
     torsoAnchor: false,
+    scaleMult: 0.97,
   },
 ];
 
@@ -178,12 +182,13 @@ for (const s of sheets) {
   const rows = 2;
   const cellW = Math.floor(decoded.width / cols);
   const cellH = Math.floor(decoded.height / rows);
-  const targetScale = 0.5 * (416 / cellH);
+  const targetScale = 0.5 * (416 / cellH) * s.scaleMult;
 
   console.log(`Processing khazan/${s.file} (${decoded.width}x${decoded.height}, scale=${targetScale.toFixed(3)})`);
 
   for (let i = 0; i < s.poses.length; i++) {
     const pose = s.poses[i];
+    if (pose.startsWith('_')) continue;
     const col = i % cols;
     const row = Math.floor(i / cols);
     const res = processCell(decoded.data, decoded.width, col * cellW, row * cellH, cellW, cellH, targetScale, s.torsoAnchor);
@@ -200,6 +205,13 @@ for (const s of sheets) {
     console.log(`  Saved khazan/${pose}.png (${res.w}x${res.h}, anchorX=${res.anchorX})`);
   }
 }
+
+// Keep idle_2 identical to idle_1 (driven by smooth breathing bob in renderer) to eliminate idle flicker!
+fs.copyFileSync(path.join(KHAZAN_DIR, 'idle_1.png'), path.join(KHAZAN_DIR, 'idle_2.png'));
+khazanManifest.idle_2 = {
+  ...khazanManifest.idle_1,
+  src: './assets/sprites/khazan/idle_2.png',
+};
 
 // crouch_guard uses the crisp tight guard pose from socos_e_hit
 fs.copyFileSync(path.join(KHAZAN_DIR, 'guard.png'), path.join(KHAZAN_DIR, 'crouch_guard.png'));

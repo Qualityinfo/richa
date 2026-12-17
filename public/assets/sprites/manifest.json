@@ -873,136 +873,136 @@
     },
     "crouch": {
       "src": "./assets/sprites/khazan/crouch.png",
-      "w": 153,
-      "h": 186,
-      "anchorX": 78,
-      "footY": 185
+      "w": 147,
+      "h": 179,
+      "anchorX": 75,
+      "footY": 178
     },
     "crouch_punch": {
       "src": "./assets/sprites/khazan/crouch_punch.png",
-      "w": 189,
-      "h": 175,
-      "anchorX": 82,
-      "footY": 174
+      "w": 181,
+      "h": 168,
+      "anchorX": 79,
+      "footY": 167
     },
     "crouch_kick": {
       "src": "./assets/sprites/khazan/crouch_kick.png",
-      "w": 199,
-      "h": 144,
-      "anchorX": 97,
-      "footY": 143
+      "w": 191,
+      "h": 138,
+      "anchorX": 93,
+      "footY": 137
     },
     "jump": {
       "src": "./assets/sprites/khazan/jump.png",
-      "w": 152,
-      "h": 203,
-      "anchorX": 76,
-      "footY": 202
+      "w": 145,
+      "h": 195,
+      "anchorX": 73,
+      "footY": 194
     },
     "jump_punch": {
       "src": "./assets/sprites/khazan/jump_punch.png",
-      "w": 172,
-      "h": 190,
-      "anchorX": 84,
-      "footY": 189
+      "w": 165,
+      "h": 182,
+      "anchorX": 81,
+      "footY": 181
     },
     "jump_kick": {
       "src": "./assets/sprites/khazan/jump_kick.png",
-      "w": 199,
-      "h": 159,
-      "anchorX": 95,
-      "footY": 158
+      "w": 191,
+      "h": 153,
+      "anchorX": 92,
+      "footY": 152
     },
     "idle_1": {
       "src": "./assets/sprites/khazan/idle_1.png",
-      "w": 160,
-      "h": 190,
-      "anchorX": 85,
-      "footY": 189
+      "w": 152,
+      "h": 181,
+      "anchorX": 81,
+      "footY": 180
     },
     "guard": {
       "src": "./assets/sprites/khazan/guard.png",
-      "w": 157,
-      "h": 170,
-      "anchorX": 78,
-      "footY": 169
+      "w": 150,
+      "h": 162,
+      "anchorX": 87,
+      "footY": 161
     },
     "hit": {
       "src": "./assets/sprites/khazan/hit.png",
-      "w": 166,
-      "h": 184,
-      "anchorX": 89,
-      "footY": 183
+      "w": 159,
+      "h": 176,
+      "anchorX": 79,
+      "footY": 175
     },
     "light_punch": {
       "src": "./assets/sprites/khazan/light_punch.png",
-      "w": 177,
-      "h": 192,
-      "anchorX": 81,
-      "footY": 191
+      "w": 169,
+      "h": 183,
+      "anchorX": 79,
+      "footY": 182
     },
     "heavy_punch": {
       "src": "./assets/sprites/khazan/heavy_punch.png",
-      "w": 195,
-      "h": 189,
-      "anchorX": 84,
-      "footY": 188
+      "w": 186,
+      "h": 180,
+      "anchorX": 92,
+      "footY": 179
     },
     "light_kick": {
       "src": "./assets/sprites/khazan/light_kick.png",
-      "w": 200,
-      "h": 192,
-      "anchorX": 97,
-      "footY": 191
-    },
-    "idle_2": {
-      "src": "./assets/sprites/khazan/idle_2.png",
-      "w": 146,
-      "h": 188,
-      "anchorX": 77,
-      "footY": 187
+      "w": 191,
+      "h": 183,
+      "anchorX": 94,
+      "footY": 182
     },
     "heavy_kick": {
       "src": "./assets/sprites/khazan/heavy_kick.png",
-      "w": 200,
-      "h": 163,
-      "anchorX": 105,
-      "footY": 162
+      "w": 194,
+      "h": 158,
+      "anchorX": 102,
+      "footY": 157
     },
     "special_1": {
       "src": "./assets/sprites/khazan/special_1.png",
-      "w": 139,
-      "h": 160,
-      "anchorX": 65,
-      "footY": 159
+      "w": 135,
+      "h": 155,
+      "anchorX": 63,
+      "footY": 154
     },
     "special_2": {
       "src": "./assets/sprites/khazan/special_2.png",
-      "w": 202,
-      "h": 172,
-      "anchorX": 88,
-      "footY": 171
+      "w": 196,
+      "h": 166,
+      "anchorX": 86,
+      "footY": 165
     },
     "ko": {
       "src": "./assets/sprites/khazan/ko.png",
-      "w": 197,
-      "h": 75,
-      "anchorX": 106,
-      "footY": 74
+      "w": 191,
+      "h": 73,
+      "anchorX": 103,
+      "footY": 72
     },
     "victory": {
       "src": "./assets/sprites/khazan/victory.png",
-      "w": 145,
-      "h": 197,
-      "anchorX": 79,
-      "footY": 196
+      "w": 141,
+      "h": 191,
+      "anchorX": 77,
+      "footY": 190
+    },
+    "idle_2": {
+      "src": "./assets/sprites/khazan/idle_2.png",
+      "w": 152,
+      "h": 181,
+      "anchorX": 81,
+      "footY": 180
     },
     "crouch_guard": {
       "src": "./assets/sprites/khazan/crouch_guard.png",
-      "w": 157,
-      "h": 170,
-      "anchorX": 78,
-      "footY": 169
+      "w": 150,
+      "h": 162,
+      "anchorX": 87,
+      "footY": 161
     }
   }
 }
