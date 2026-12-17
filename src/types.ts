@@ -10,6 +10,10 @@ export const REQUIRED_FIGHTER_POSES = [
   'idle_2',
   'walk_1',
   'walk_2',
+  'walk_3',
+  'walk_4',
+  'walk_5',
+  'walk_6',
   'jump',
   'crouch',
   'guard',
@@ -182,6 +186,7 @@ export interface FighterRuntime {
   moveHasHit: boolean;
   moveHasSpawnedProjectile: boolean;
   airAttackUsed: boolean;
+  walkDistance: number;
   comboCount: number;
   comboTimer: number;
   flashFrames: number;

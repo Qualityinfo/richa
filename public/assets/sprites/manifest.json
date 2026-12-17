@@ -16,17 +16,17 @@
     },
     "walk_1": {
       "src": "./assets/sprites/kenji/walk_1.png",
-      "w": 111,
-      "h": 184,
-      "anchorX": 56,
-      "footY": 183
+      "w": 119,
+      "h": 182,
+      "anchorX": 59,
+      "footY": 181
     },
     "walk_2": {
       "src": "./assets/sprites/kenji/walk_2.png",
-      "w": 110,
-      "h": 183,
-      "anchorX": 53,
-      "footY": 182
+      "w": 113,
+      "h": 182,
+      "anchorX": 57,
+      "footY": 181
     },
     "jump": {
       "src": "./assets/sprites/kenji/jump.png",
@@ -153,6 +153,34 @@
       "h": 158,
       "anchorX": 82,
       "footY": 157
+    },
+    "walk_3": {
+      "src": "./assets/sprites/kenji/walk_3.png",
+      "w": 97,
+      "h": 183,
+      "anchorX": 42,
+      "footY": 182
+    },
+    "walk_4": {
+      "src": "./assets/sprites/kenji/walk_4.png",
+      "w": 120,
+      "h": 180,
+      "anchorX": 59,
+      "footY": 179
+    },
+    "walk_5": {
+      "src": "./assets/sprites/kenji/walk_5.png",
+      "w": 114,
+      "h": 181,
+      "anchorX": 59,
+      "footY": 180
+    },
+    "walk_6": {
+      "src": "./assets/sprites/kenji/walk_6.png",
+      "w": 98,
+      "h": 183,
+      "anchorX": 42,
+      "footY": 182
     }
   },
   "kuro": {
@@ -172,17 +200,17 @@
     },
     "walk_1": {
       "src": "./assets/sprites/kuro/walk_1.png",
-      "w": 149,
-      "h": 159,
-      "anchorX": 73,
-      "footY": 158
+      "w": 139,
+      "h": 164,
+      "anchorX": 75,
+      "footY": 163
     },
     "walk_2": {
       "src": "./assets/sprites/kuro/walk_2.png",
-      "w": 148,
-      "h": 159,
-      "anchorX": 75,
-      "footY": 158
+      "w": 141,
+      "h": 162,
+      "anchorX": 77,
+      "footY": 161
     },
     "jump": {
       "src": "./assets/sprites/kuro/jump.png",
@@ -309,6 +337,34 @@
       "h": 154,
       "anchorX": 81,
       "footY": 153
+    },
+    "walk_3": {
+      "src": "./assets/sprites/kuro/walk_3.png",
+      "w": 140,
+      "h": 170,
+      "anchorX": 75,
+      "footY": 169
+    },
+    "walk_4": {
+      "src": "./assets/sprites/kuro/walk_4.png",
+      "w": 141,
+      "h": 165,
+      "anchorX": 76,
+      "footY": 164
+    },
+    "walk_5": {
+      "src": "./assets/sprites/kuro/walk_5.png",
+      "w": 143,
+      "h": 164,
+      "anchorX": 79,
+      "footY": 163
+    },
+    "walk_6": {
+      "src": "./assets/sprites/kuro/walk_6.png",
+      "w": 139,
+      "h": 171,
+      "anchorX": 74,
+      "footY": 170
     }
   },
   "vfx": {
@@ -386,17 +442,17 @@
     },
     "walk_2": {
       "src": "./assets/sprites/lula/walk_2.png",
-      "w": 108,
-      "h": 184,
-      "anchorX": 52,
-      "footY": 183
+      "w": 112,
+      "h": 187,
+      "anchorX": 56,
+      "footY": 186
     },
     "walk_1": {
       "src": "./assets/sprites/lula/walk_1.png",
-      "w": 102,
-      "h": 182,
-      "anchorX": 47,
-      "footY": 181
+      "w": 119,
+      "h": 188,
+      "anchorX": 55,
+      "footY": 187
     },
     "light_punch": {
       "src": "./assets/sprites/lula/light_punch.png",
@@ -515,6 +571,34 @@
       "w": 108,
       "h": 190,
       "anchorX": 46,
+      "footY": 189
+    },
+    "walk_3": {
+      "src": "./assets/sprites/lula/walk_3.png",
+      "w": 104,
+      "h": 190,
+      "anchorX": 48,
+      "footY": 189
+    },
+    "walk_4": {
+      "src": "./assets/sprites/lula/walk_4.png",
+      "w": 115,
+      "h": 189,
+      "anchorX": 53,
+      "footY": 188
+    },
+    "walk_5": {
+      "src": "./assets/sprites/lula/walk_5.png",
+      "w": 109,
+      "h": 188,
+      "anchorX": 53,
+      "footY": 187
+    },
+    "walk_6": {
+      "src": "./assets/sprites/lula/walk_6.png",
+      "w": 104,
+      "h": 190,
+      "anchorX": 48,
       "footY": 189
     }
   }

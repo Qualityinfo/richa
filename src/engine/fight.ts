@@ -115,6 +115,7 @@ export class FightSimulation {
       moveHasHit: false,
       moveHasSpawnedProjectile: false,
       airAttackUsed: false,
+      walkDistance: 0,
       comboCount: 0,
       comboTimer: 0,
       flashFrames: 0,
@@ -146,6 +147,7 @@ export class FightSimulation {
       f.moveHasHit = false;
       f.moveHasSpawnedProjectile = false;
       f.airAttackUsed = false;
+      f.walkDistance = 0;
       f.comboCount = 0;
       f.comboTimer = 0;
       f.flashFrames = 0;
@@ -595,20 +597,29 @@ export class FightSimulation {
       return;
     }
 
-    // Walking
+    // Walking (distance-synchronized 6-frame stride to eliminate foot sliding!)
     const moveDir = (snap.right ? 1 : 0) - (snap.left ? 1 : 0);
     if (moveDir !== 0) {
       const movingForward = moveDir === f.facing;
-      f.vx = moveDir * (movingForward ? f.config.walkSpeed : f.config.backWalkSpeed);
+      const speed = movingForward ? f.config.walkSpeed : f.config.backWalkSpeed;
+      f.vx = moveDir * speed;
       const nextAct: FighterAction = movingForward ? 'walk_fwd' : 'walk_back';
       if (f.action !== nextAct) {
         f.action = nextAct;
         f.actionFrame = 0;
       }
-      if (f.actionFrame > 0 && f.actionFrame % 14 === 0) {
-        this.spawnDust(f.x - moveDir * 18, FLOOR_Y, 2);
-      }
+
+      const prevX = f.x;
       this.applyPhysics(f);
+      const actualDx = f.x - prevX;
+
+      // 1 full 6-frame double-stride = 132px of real ground travel (~22px per frame)
+      const prevStep = Math.floor(Math.abs(f.walkDistance) / 66);
+      f.walkDistance += actualDx * f.facing;
+      const currStep = Math.floor(Math.abs(f.walkDistance) / 66);
+      if (currStep !== prevStep && Math.abs(actualDx) > 0.1) {
+        this.spawnDust(f.x - moveDir * 16, FLOOR_Y, 2);
+      }
     } else {
       f.vx = 0;
       if (f.action !== 'idle') {

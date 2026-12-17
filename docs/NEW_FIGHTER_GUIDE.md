@@ -10,16 +10,19 @@ Para garantir que **todo novo personagem** tenha 100% das mecânicas do jogo (at
    - **Pulando**: `jump_lp`, `jump_hp`, `jump_lk`, `jump_hk` (*overhead* com *landing cancel*)
 3. Adicione o ID na lista `roster` em `src/main.ts` e `src/engine/renderer.ts` e no loop de carregamento de `src/engine/assets.ts`.
 
-## 2. Contrato de Sprites (21 Poses Obrigatórias no Nano Banana 3)
-Todo lutador deve gerar **1 imagem de referência (1:1)** e **4 folhas 3×2** no Nano Banana 3, sempre com fundo **magenta sólido `#FF00FF`**, olhando estritamente para a **DIREITA**, sem bordas, sem sombras e sem texto:
+## 2. Contrato de Sprites (25 Poses Obrigatórias no Nano Banana 3)
+Todo lutador deve gerar **1 imagem de referência (1:1)** e **5 folhas** no Nano Banana 3, sempre com fundo **magenta sólido `#FF00FF`**, olhando estritamente para a **DIREITA**, sem bordas, sem sombras e sem texto:
 
-### Folha 1 — Movimentação Base (3×2)
-1. `idle_1` (base de guarda)
-2. `idle_2` (respiração / bob)
-3. `walk_1` (passada frente)
-4. `walk_2` (passada oposta)
-5. `jump` (pulo no ar)
-6. `crouch` (agachado em guarda)
+### Folha 1 — Ciclo Completo de Caminhada (3×2 — 6 frames sincronizados)
+1. `walk_1` (Contato Dir — pé direito à frente no chão, esquerdo atrás)
+2. `walk_2` (Apoio Dir — peso no pé direito, calcanhar esquerdo levantando)
+3. `walk_3` (Passagem A — sobre a perna direita, joelho esquerdo passando)
+4. `walk_4` (Contato Esq — pé esquerdo à frente no chão, direito atrás)
+5. `walk_5` (Apoio Esq — peso no pé esquerdo, calcanhar direito levantando)
+6. `walk_6` (Passagem B — sobre a perna esquerda, joelho direito passando)
+
+### Folha 2 — Base, Pulo e Agachar (2×2 ou 3×2)
+- `idle_1`, `idle_2`, `jump`, `crouch`
 
 ### Folha 2 — Defesa, Reações e Golpes em Pé (3×2)
 1. `guard` (defesa em pé)

@@ -102,22 +102,14 @@ export class ArcadeRenderer {
       }
       case 'walk_fwd':
       case 'walk_back': {
-        const isFwd = f.action === 'walk_fwd';
-        const cycle = isFwd
-          ? ['walk_1', 'idle_1', 'walk_2', 'idle_2']
-          : ['idle_2', 'walk_2', 'idle_1', 'walk_1'];
-        const framesPerStep = 7;
-        const stepIdx = Math.floor(f.actionFrame / framesPerStep) % cycle.length;
-        const phase = (f.actionFrame / (framesPerStep * 2)) * Math.PI;
-        const lift = Math.abs(Math.sin(phase));
-        const bounce = -lift * 4.5;
-        const lean = (isFwd ? 0.042 : -0.025) + Math.sin(phase) * 0.022;
+        // Distance-synchronized 6-frame walk cycle (22px per frame = 132px per full double-stride)
+        // Automatically plays forward when advancing (walkDistance increases) and reverse when retreating!
+        const framesPerCycle = 6;
+        const pxPerFrame = 22;
+        const rawIdx = Math.floor(f.walkDistance / pxPerFrame);
+        const frameIdx = ((rawIdx % framesPerCycle) + framesPerCycle) % framesPerCycle;
         return {
-          pose: cycle[stepIdx],
-          offsetY: bounce,
-          rotation: lean,
-          scaleY: 1 + lift * 0.024,
-          scaleX: 1 - lift * 0.014,
+          pose: `walk_${frameIdx + 1}`,
         };
       }
       case 'jump': {
