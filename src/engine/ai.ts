@@ -58,17 +58,40 @@ export class CpuAI {
       }
     }
 
-    // Reactive blocking when opponent attacks nearby
+    // Reactive blocking when opponent attacks nearby (respects high/low/overhead!)
+    const oppLowAttack = opp.action === 'crouch_lk' || opp.action === 'crouch_hk';
+    const oppAirAttack =
+      opp.action === 'jump_lp' ||
+      opp.action === 'jump_hp' ||
+      opp.action === 'jump_lk' ||
+      opp.action === 'jump_hk';
     const oppAttacking =
       opp.action === 'light_punch' ||
       opp.action === 'heavy_punch' ||
       opp.action === 'light_kick' ||
       opp.action === 'heavy_kick' ||
+      opp.action === 'crouch_lp' ||
+      opp.action === 'crouch_hp' ||
+      oppLowAttack ||
+      oppAirAttack ||
       opp.action === 'special';
 
-    if (oppAttacking && dist < 165 && Math.random() < 0.45) {
+    if (oppAttacking && dist < 170 && Math.random() < 0.45) {
       if (towardLeft) snap.right = true;
       else snap.left = true;
+      if (oppLowAttack) snap.down = true;
+      return { snap, triggerSpecial: false };
+    }
+
+    // Air jump-in attack!
+    if (me.y < 0 && !me.airAttackUsed && dist < 155 && me.vy > -2) {
+      if (Math.random() < 0.5) {
+        snap.hk = true;
+        snap.hkPressed = true;
+      } else {
+        snap.hp = true;
+        snap.hpPressed = true;
+      }
       return { snap, triggerSpecial: false };
     }
 
@@ -127,14 +150,19 @@ export class CpuAI {
       }
     }
 
-    // Attack choices when in range
+    // Attack choices when in range (mix of standing, crouching sweeps, and jump-ins)
     if (me.y === 0 && Math.random() < 0.085) {
       if (dist < 115) {
         const r = Math.random();
-        if (r < 0.4) {
+        if (r < 0.3) {
           snap.lp = true;
           snap.lpPressed = true;
-        } else if (r < 0.75) {
+        } else if (r < 0.55) {
+          snap.down = true;
+          snap.lp = true;
+          snap.lpPressed = true;
+        } else if (r < 0.8) {
+          snap.down = true;
           snap.lk = true;
           snap.lkPressed = true;
         } else {
@@ -142,15 +170,26 @@ export class CpuAI {
           snap.hpPressed = true;
         }
         return { snap, triggerSpecial: false };
-      } else if (dist < 165) {
+      } else if (dist < 170) {
         const r = Math.random();
-        if (r < 0.5) {
+        if (r < 0.35) {
+          snap.down = true;
+          snap.hk = true;
+          snap.hkPressed = true;
+        } else if (r < 0.7) {
           snap.hp = true;
           snap.hpPressed = true;
         } else {
           snap.hk = true;
           snap.hkPressed = true;
         }
+        return { snap, triggerSpecial: false };
+      } else if (dist < 245 && Math.random() < 0.18) {
+        // Jump-in approach
+        snap.up = true;
+        snap.upPressed = true;
+        if (towardLeft) snap.left = true;
+        else snap.right = true;
         return { snap, triggerSpecial: false };
       }
     }

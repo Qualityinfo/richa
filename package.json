@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "validate-fighters": "node scripts/validate-fighters.mjs",
+    "build": "npm run validate-fighters && tsc && vite build",
     "preview": "vite preview",
     "process-sprites": "node scripts/process-sprites.mjs"
   },

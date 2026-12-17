@@ -4,7 +4,55 @@ export type GameMode = 'cpu' | 'versus' | 'training';
 export type ScreenState = 'title' | 'select' | 'vs' | 'fight' | 'result';
 
 export type AttackButton = 'LP' | 'HP' | 'LK' | 'HK';
-export type MoveType = 'light_punch' | 'heavy_punch' | 'light_kick' | 'heavy_kick' | 'special';
+
+export const REQUIRED_FIGHTER_POSES = [
+  'idle_1',
+  'idle_2',
+  'walk_1',
+  'walk_2',
+  'jump',
+  'crouch',
+  'guard',
+  'crouch_guard',
+  'hit',
+  'ko',
+  'victory',
+  'light_punch',
+  'heavy_punch',
+  'light_kick',
+  'heavy_kick',
+  'crouch_punch',
+  'crouch_kick',
+  'jump_punch',
+  'jump_kick',
+  'special_1',
+  'special_2',
+] as const;
+
+export type FighterPose = (typeof REQUIRED_FIGHTER_POSES)[number];
+
+export type StandingMoveType =
+  | 'light_punch'
+  | 'heavy_punch'
+  | 'light_kick'
+  | 'heavy_kick'
+  | 'special';
+
+export type CrouchMoveType =
+  | 'crouch_lp'
+  | 'crouch_hp'
+  | 'crouch_lk'
+  | 'crouch_hk';
+
+export type JumpMoveType =
+  | 'jump_lp'
+  | 'jump_hp'
+  | 'jump_lk'
+  | 'jump_hk';
+
+export type MoveType = StandingMoveType | CrouchMoveType | JumpMoveType;
+
+export type HitHeight = 'mid' | 'low' | 'overhead';
 
 export type FighterAction =
   | 'idle'
@@ -13,7 +61,9 @@ export type FighterAction =
   | 'jump'
   | 'crouch'
   | 'guard'
+  | 'crouch_guard'
   | 'hitstun'
+  | 'knockdown'
   | 'ko'
   | 'victory'
   | MoveType;
@@ -28,6 +78,8 @@ export interface Rect {
 export interface MoveData {
   id: MoveType;
   label: string;
+  spritePose: FighterPose;
+  hitHeight: HitHeight;
   startup: number;
   active: number;
   recovery: number;
@@ -45,6 +97,9 @@ export interface MoveData {
   cancelableInto: MoveType[];
   isProjectile?: boolean;
   dashSpeed?: number;
+  knockdown?: boolean;
+  isCrouch?: boolean;
+  isAir?: boolean;
 }
 
 export interface FighterConfig {
@@ -60,6 +115,7 @@ export interface FighterConfig {
   jumpVelocity: number;
   gravity: number;
   scale: number;
+  /** Strict contract: EVERY fighter must implement all 13 moves */
   moves: Record<MoveType, MoveData>;
 }
 
@@ -125,6 +181,7 @@ export interface FighterRuntime {
   stunFrames: number;
   moveHasHit: boolean;
   moveHasSpawnedProjectile: boolean;
+  airAttackUsed: boolean;
   comboCount: number;
   comboTimer: number;
   flashFrames: number;

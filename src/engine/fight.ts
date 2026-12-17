@@ -22,16 +22,35 @@ import { InputManager } from './input';
 
 export type RoundPhase = 'intro' | 'fighting' | 'ko_slowmo' | 'round_over' | 'match_over';
 
-const ATTACK_ACTIONS: FighterAction[] = [
+const ATTACK_ACTIONS: MoveType[] = [
   'light_punch',
   'heavy_punch',
   'light_kick',
   'heavy_kick',
+  'crouch_lp',
+  'crouch_hp',
+  'crouch_lk',
+  'crouch_hk',
+  'jump_lp',
+  'jump_hp',
+  'jump_lk',
+  'jump_hk',
   'special',
 ];
 
 function isAttackAction(a: FighterAction): a is MoveType {
-  return ATTACK_ACTIONS.includes(a);
+  return (ATTACK_ACTIONS as string[]).includes(a);
+}
+
+function isCrouchAction(a: FighterAction): boolean {
+  return (
+    a === 'crouch' ||
+    a === 'crouch_guard' ||
+    a === 'crouch_lp' ||
+    a === 'crouch_hp' ||
+    a === 'crouch_lk' ||
+    a === 'crouch_hk'
+  );
 }
 
 function rectsOverlap(a: Rect, b: Rect): boolean {
@@ -95,6 +114,7 @@ export class FightSimulation {
       stunFrames: 0,
       moveHasHit: false,
       moveHasSpawnedProjectile: false,
+      airAttackUsed: false,
       comboCount: 0,
       comboTimer: 0,
       flashFrames: 0,
@@ -125,6 +145,7 @@ export class FightSimulation {
       f.stunFrames = 0;
       f.moveHasHit = false;
       f.moveHasSpawnedProjectile = false;
+      f.airAttackUsed = false;
       f.comboCount = 0;
       f.comboTimer = 0;
       f.flashFrames = 0;
@@ -148,9 +169,12 @@ export class FightSimulation {
   }
 
   public getHurtbox(f: FighterRuntime): Rect {
-    const crouched = f.action === 'crouch';
+    if (f.action === 'knockdown' || f.action === 'ko') {
+      return { x: f.x - 50, y: FLOOR_Y + f.y - 42, w: 100, h: 42 };
+    }
+    const crouched = isCrouchAction(f.action);
     const w = 68;
-    const h = crouched ? 115 : 168;
+    const h = crouched ? 112 : 168;
     return {
       x: f.x - w / 2,
       y: FLOOR_Y + f.y - h,
@@ -394,12 +418,27 @@ export class FightSimulation {
       f.facing = opp.x >= f.x ? 1 : -1;
     }
 
-    // Handle hitstun / guardstun
-    if (f.action === 'hitstun' || f.action === 'guard') {
+    // Handle hitstun / guardstun / knockdown
+    if (f.action === 'hitstun' || f.action === 'guard' || f.action === 'crouch_guard') {
       f.stunFrames--;
       f.vx *= 0.82;
       this.applyPhysics(f);
       if (f.stunFrames <= 0) {
+        f.action = f.action === 'crouch_guard' && snap.down ? 'crouch' : 'idle';
+        f.actionFrame = 0;
+        f.vx = 0;
+      }
+      return;
+    }
+
+    if (f.action === 'knockdown') {
+      f.stunFrames--;
+      f.vx *= 0.86;
+      this.applyPhysics(f);
+      if (f.y === 0 && f.actionFrame === 12) {
+        this.spawnDust(f.x, FLOOR_Y, 6);
+      }
+      if (f.stunFrames <= 0 && f.y === 0) {
         f.action = 'idle';
         f.actionFrame = 0;
         f.vx = 0;
@@ -413,21 +452,51 @@ export class FightSimulation {
       return;
     }
 
-    // Determine requested attack
+    // Determine requested attack (standing, crouching, or jumping!)
     let requestedMove: MoveType | null = null;
     if (qcfDetected && f.meter >= 100 && onGround) {
       requestedMove = 'special';
-    } else if (attackBtn && onGround) {
-      if (attackBtn === 'LP') requestedMove = 'light_punch';
-      else if (attackBtn === 'HP') requestedMove = 'heavy_punch';
-      else if (attackBtn === 'LK') requestedMove = 'light_kick';
-      else if (attackBtn === 'HK') requestedMove = 'heavy_kick';
+    } else if (attackBtn) {
+      if (!onGround && !f.airAttackUsed) {
+        if (attackBtn === 'LP') requestedMove = 'jump_lp';
+        else if (attackBtn === 'HP') requestedMove = 'jump_hp';
+        else if (attackBtn === 'LK') requestedMove = 'jump_lk';
+        else if (attackBtn === 'HK') requestedMove = 'jump_hk';
+      } else if (onGround && snap.down) {
+        if (attackBtn === 'LP') requestedMove = 'crouch_lp';
+        else if (attackBtn === 'HP') requestedMove = 'crouch_hp';
+        else if (attackBtn === 'LK') requestedMove = 'crouch_lk';
+        else if (attackBtn === 'HK') requestedMove = 'crouch_hk';
+      } else if (onGround) {
+        if (attackBtn === 'LP') requestedMove = 'light_punch';
+        else if (attackBtn === 'HP') requestedMove = 'heavy_punch';
+        else if (attackBtn === 'LK') requestedMove = 'light_kick';
+        else if (attackBtn === 'HK') requestedMove = 'heavy_kick';
+      }
     }
 
     // Currently performing an attack?
     if (isAttackAction(f.action)) {
       const move = f.config.moves[f.action];
       const total = move.startup + move.active + move.recovery;
+
+      // Landing Cancel for air attacks (standard arcade jump-in combo!)
+      if (move.isAir) {
+        this.applyPhysics(f);
+        if (f.y === 0) {
+          f.action = snap.down ? 'crouch' : 'idle';
+          f.actionFrame = 0;
+          f.vx = 0;
+          f.airAttackUsed = false;
+          this.spawnDust(f.x, FLOOR_Y, 5);
+          return;
+        }
+        if (f.actionFrame >= total) {
+          f.action = 'jump';
+          f.actionFrame = 0;
+        }
+        return;
+      }
 
       // Combo cancel window (only after connecting on hit or block)
       if (
@@ -439,7 +508,7 @@ export class FightSimulation {
         return;
       }
 
-      // Special projectile spawn (Kenji)
+      // Special projectile spawn (Kenji / Lula)
       if (
         move.isProjectile &&
         !f.moveHasSpawnedProjectile &&
@@ -477,15 +546,15 @@ export class FightSimulation {
       this.applyPhysics(f);
 
       if (f.actionFrame >= total) {
-        f.action = 'idle';
+        f.action = move.isCrouch && snap.down ? 'crouch' : 'idle';
         f.actionFrame = 0;
         f.vx = 0;
       }
       return;
     }
 
-    // Start new attack from neutral/walk/crouch
-    if (requestedMove && onGround) {
+    // Start new attack from neutral/walk/crouch/air
+    if (requestedMove) {
       this.startAttack(f, requestedMove);
       return;
     }
@@ -497,6 +566,7 @@ export class FightSimulation {
       f.vx = moveDir * (f.config.walkSpeed * 1.08);
       f.action = 'jump';
       f.actionFrame = 0;
+      f.airAttackUsed = false;
       this.spawnDust(f.x, FLOOR_Y, 6);
       this.applyPhysics(f);
       return;
@@ -506,9 +576,10 @@ export class FightSimulation {
     if (!onGround) {
       this.applyPhysics(f);
       if (f.y === 0) {
-        f.action = 'idle';
+        f.action = snap.down ? 'crouch' : 'idle';
         f.actionFrame = 0;
         f.vx = 0;
+        f.airAttackUsed = false;
         this.spawnDust(f.x, FLOOR_Y, 5);
       }
       return;
@@ -553,6 +624,14 @@ export class FightSimulation {
     f.actionFrame = 0;
     f.moveHasHit = false;
     f.moveHasSpawnedProjectile = false;
+
+    if (move.isAir) {
+      f.airAttackUsed = true;
+      const heavy = moveId === 'jump_hp' || moveId === 'jump_hk';
+      this.audio.whoosh(heavy);
+      return;
+    }
+
     f.vx = 0;
 
     if (move.meterCost > 0) {
@@ -561,10 +640,10 @@ export class FightSimulation {
       this.superFlashSlot = f.slot;
       this.shakeFrames = 10;
       this.shakeIntensity = 6;
-      if (f.config.id === 'kenji') {
-        this.audio.specialFireball();
-      } else {
+      if (f.config.id === 'kuro') {
         this.audio.specialThunder();
+      } else {
+        this.audio.specialFireball();
       }
       // Dramatic ring burst around fighter
       this.particles.push({
@@ -580,11 +659,14 @@ export class FightSimulation {
         kind: 'ring',
       });
     } else {
-      const heavy = moveId === 'heavy_punch' || moveId === 'heavy_kick';
+      const heavy =
+        moveId === 'heavy_punch' ||
+        moveId === 'heavy_kick' ||
+        moveId === 'crouch_hp' ||
+        moveId === 'crouch_hk';
       this.audio.whoosh(heavy);
-      // Small forward lunge on heavy attacks
       if (heavy) {
-        f.vx = f.facing * 4.5;
+        f.vx = f.facing * (move.isCrouch ? 3.5 : 4.5);
       }
     }
   }
@@ -643,14 +725,34 @@ export class FightSimulation {
     }
   }
 
-  private isHoldingBack(
+  /**
+   * Classic Arcade High / Low / Overhead Guard Check:
+   * - 'low' (crouch kicks) MUST be blocked crouching (↙)
+   * - 'overhead' (jump attacks) MUST be blocked standing (←)
+   * - 'mid' (standing attacks, crouch punches, projectiles) can be blocked standing or crouching
+   */
+  private evaluateBlock(
     def: FighterRuntime,
-    defSnap: ReturnType<InputManager['getSnapshot']>
-  ): boolean {
-    if (def.y < 0) return false;
-    if (isAttackAction(def.action)) return false;
-    if (def.action === 'hitstun' || def.action === 'ko') return false;
-    return def.facing === 1 ? defSnap.left && !defSnap.right : defSnap.right && !defSnap.left;
+    defSnap: ReturnType<InputManager['getSnapshot']>,
+    hitHeight: MoveData['hitHeight']
+  ): { blocked: boolean; crouchBlock: boolean } {
+    if (def.y < 0) return { blocked: false, crouchBlock: false };
+    if (isAttackAction(def.action)) return { blocked: false, crouchBlock: false };
+    if (def.action === 'hitstun' || def.action === 'knockdown' || def.action === 'ko') {
+      return { blocked: false, crouchBlock: false };
+    }
+    const holdingBack =
+      def.facing === 1 ? defSnap.left && !defSnap.right : defSnap.right && !defSnap.left;
+    if (!holdingBack) return { blocked: false, crouchBlock: false };
+
+    const crouching = defSnap.down || def.action === 'crouch' || def.action === 'crouch_guard';
+    if (hitHeight === 'low' && !crouching) {
+      return { blocked: false, crouchBlock: false };
+    }
+    if (hitHeight === 'overhead' && crouching) {
+      return { blocked: false, crouchBlock: false };
+    }
+    return { blocked: true, crouchBlock: crouching };
   }
 
   private checkMeleeHit(
@@ -659,6 +761,7 @@ export class FightSimulation {
     defSnap: ReturnType<InputManager['getSnapshot']>
   ): void {
     if (att.moveHasHit) return;
+    if (def.action === 'knockdown' || def.action === 'ko') return;
     const hitbox = this.getActiveHitbox(att);
     if (!hitbox) return;
     const hurtbox = this.getHurtbox(def);
@@ -666,11 +769,11 @@ export class FightSimulation {
 
     att.moveHasHit = true;
     const move = att.config.moves[att.action as MoveType];
-    const blocked = this.isHoldingBack(def, defSnap);
+    const guard = this.evaluateBlock(def, defSnap, move.hitHeight);
     const impactX = (Math.max(hitbox.x, hurtbox.x) + Math.min(hitbox.x + hitbox.w, hurtbox.x + hurtbox.w)) / 2;
     const impactY = (Math.max(hitbox.y, hurtbox.y) + Math.min(hitbox.y + hitbox.h, hurtbox.y + hurtbox.h)) / 2;
 
-    this.applyHit(att, def, move, blocked, impactX, impactY);
+    this.applyHit(att, def, move, guard.blocked, guard.crouchBlock, impactX, impactY);
   }
 
   private updateProjectiles(): void {
@@ -742,11 +845,11 @@ export class FightSimulation {
       };
       const hurtbox = this.getHurtbox(def);
 
-      if (rectsOverlap(projRect, hurtbox)) {
+      if (rectsOverlap(projRect, hurtbox) && def.action !== 'knockdown' && def.action !== 'ko') {
         p.active = false;
-        const blocked = this.isHoldingBack(def, defSnap);
         const move = att.config.moves.special;
-        this.applyHit(att, def, move, blocked, p.x, p.y);
+        const guard = this.evaluateBlock(def, defSnap, move.hitHeight);
+        this.applyHit(att, def, move, guard.blocked, guard.crouchBlock, p.x, p.y);
       }
     }
   }
@@ -756,12 +859,17 @@ export class FightSimulation {
     def: FighterRuntime,
     move: MoveData,
     blocked: boolean,
+    crouchBlock: boolean,
     impactX: number,
     impactY: number
   ): void {
     const heavy =
       move.id === 'heavy_punch' ||
       move.id === 'heavy_kick' ||
+      move.id === 'crouch_hp' ||
+      move.id === 'crouch_hk' ||
+      move.id === 'jump_hp' ||
+      move.id === 'jump_hk' ||
       move.id === 'special';
 
     this.hitstopFrames = move.hitstop;
@@ -769,7 +877,7 @@ export class FightSimulation {
     this.shakeIntensity = move.id === 'special' ? 9 : heavy ? 5 : 2;
 
     if (blocked) {
-      def.action = 'guard';
+      def.action = crouchBlock ? 'crouch_guard' : 'guard';
       def.actionFrame = 0;
       def.stunFrames = move.blockstun;
       def.vx = att.facing * (move.pushback * 0.7);
@@ -792,11 +900,20 @@ export class FightSimulation {
       const dmg = Math.round(move.damage * scale);
 
       def.hp = Math.max(0, def.hp - dmg);
-      def.action = 'hitstun';
-      def.actionFrame = 0;
-      def.stunFrames = move.hitstun;
       def.flashFrames = 6;
-      def.vx = att.facing * move.pushback;
+
+      if (move.knockdown && def.hp > 0) {
+        def.action = 'knockdown';
+        def.actionFrame = 0;
+        def.stunFrames = 38;
+        def.vx = att.facing * (move.pushback * 0.75);
+        def.vy = -6.5;
+      } else {
+        def.action = 'hitstun';
+        def.actionFrame = 0;
+        def.stunFrames = move.hitstun;
+        def.vx = att.facing * move.pushback;
+      }
 
       att.meter = Math.min(100, att.meter + move.meterGainHit);
       def.meter = Math.min(100, def.meter + Math.round(dmg * 0.1));

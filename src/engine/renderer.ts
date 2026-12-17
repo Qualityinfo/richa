@@ -76,19 +76,16 @@ export class ArcadeRenderer {
     const fighterSprites = this.assets.sprites[f.config.id];
     const has = (p: string) => Boolean(fighterSprites[p]);
 
-    const attackPhase = (moveId: 'light_punch' | 'heavy_punch' | 'light_kick' | 'heavy_kick') => {
+    const attackPhase = (moveId: keyof typeof f.config.moves) => {
       const m = f.config.moves[moveId];
       if (f.actionFrame < m.startup) {
-        // Anticipation wind-up
         const t = f.actionFrame / Math.max(1, m.startup);
         return { phase: 'startup' as const, t };
       }
       if (f.actionFrame < m.startup + m.active) {
-        // Impact extension
         const t = (f.actionFrame - m.startup) / Math.max(1, m.active);
         return { phase: 'active' as const, t };
       }
-      // Recovery follow-through
       const t = (f.actionFrame - m.startup - m.active) / Math.max(1, m.recovery);
       return { phase: 'recovery' as const, t: Math.min(1, t) };
     };
@@ -133,17 +130,10 @@ export class ArcadeRenderer {
       }
       case 'crouch': {
         const t = Math.min(1, f.actionFrame / 5);
-        if (has('crouch')) {
-          return {
-            pose: 'crouch',
-            scaleY: 1.06 - t * 0.06,
-            scaleX: 0.96 + t * 0.04,
-          };
-        }
         return {
-          pose: 'idle_1',
-          scaleY: 0.74,
-          scaleX: 1.08,
+          pose: 'crouch',
+          scaleY: 1.06 - t * 0.06,
+          scaleX: 0.96 + t * 0.04,
         };
       }
       case 'victory': {
@@ -152,92 +142,84 @@ export class ArcadeRenderer {
       }
       case 'guard': {
         const recoil = Math.max(0, 1 - f.actionFrame / 8) * -6;
-        if (has('guard')) return { pose: 'guard', offsetX: recoil };
-        return { pose: 'crouch', offsetX: -6 + recoil, scaleY: 1.08, slashArc: 'guard' };
+        return { pose: 'guard', offsetX: recoil };
+      }
+      case 'crouch_guard': {
+        const recoil = Math.max(0, 1 - f.actionFrame / 8) * -5;
+        return { pose: has('crouch_guard') ? 'crouch_guard' : 'crouch', offsetX: recoil };
       }
       case 'hitstun': {
         const jitter = f.actionFrame < 6 ? (f.actionFrame % 2 === 0 ? -4 : 4) : 0;
         const recoil = Math.max(0, 1 - f.actionFrame / 14) * -10;
-        if (has('hit')) return { pose: 'hit', offsetX: recoil + jitter };
-        return { pose: 'idle_2', offsetX: -10 + recoil + jitter, rotation: -0.2 };
+        return { pose: 'hit', offsetX: recoil + jitter };
+      }
+      case 'knockdown': {
+        if (f.y < 0 && has('knockdown')) {
+          return { pose: 'knockdown' };
+        }
+        return { pose: f.actionFrame < 14 && has('knockdown') ? 'knockdown' : 'ko' };
       }
       case 'ko':
-        if (has('ko')) return { pose: 'ko' };
-        return { pose: 'jump', offsetY: -36, rotation: -Math.PI / 2 };
+        return { pose: 'ko' };
 
-      case 'light_punch': {
-        const p = attackPhase('light_punch');
-        if (p.phase === 'startup') {
-          return { pose: 'idle_2', offsetX: -4 * p.t, scaleX: 0.97, scaleY: 1.03 };
-        }
-        const snap = p.phase === 'active' ? 8 : 8 * (1 - p.t);
-        if (has('light_punch')) {
-          return {
-            pose: p.phase === 'recovery' && p.t > 0.65 ? 'idle_1' : 'light_punch',
-            offsetX: snap,
-            scaleX: p.phase === 'active' ? 1.05 : 1,
-          };
-        }
-        return {
-          pose: p.phase === 'recovery' && p.t > 0.65 ? 'idle_1' : 'walk_1',
-          offsetX: 12 + snap,
-          rotation: 0.08 * (1 - (p.phase === 'recovery' ? p.t : 0)),
-          slashArc: 'light',
-        };
-      }
-
-      case 'heavy_punch': {
-        const p = attackPhase('heavy_punch');
-        if (p.phase === 'startup') {
-          return { pose: 'idle_2', offsetX: -10 * p.t, rotation: -0.07 * p.t, scaleY: 0.95 };
-        }
-        const snap = p.phase === 'active' ? 14 : 14 * (1 - p.t);
-        if (has('heavy_punch')) {
-          return {
-            pose: p.phase === 'recovery' && p.t > 0.7 ? 'idle_1' : 'heavy_punch',
-            offsetX: snap,
-            scaleX: p.phase === 'active' ? 1.07 : 1,
-          };
-        }
-        return {
-          pose: p.phase === 'recovery' && p.t > 0.7 ? 'idle_1' : 'special_2',
-          offsetX: 8 + snap,
-          scaleX: 1.06,
-          slashArc: 'heavy',
-        };
-      }
-
-      case 'light_kick': {
-        const p = attackPhase('light_kick');
-        if (p.phase === 'startup') {
-          return { pose: 'idle_2', offsetX: -5 * p.t, scaleY: 0.96 };
-        }
-        const snap = p.phase === 'active' ? 9 : 9 * (1 - p.t);
-        if (has('light_kick')) {
-          return {
-            pose: p.phase === 'recovery' && p.t > 0.65 ? 'idle_1' : 'light_kick',
-            offsetX: snap,
-            scaleX: p.phase === 'active' ? 1.04 : 1,
-          };
-        }
-        return {
-          pose: p.phase === 'recovery' && p.t > 0.65 ? 'idle_1' : 'heavy_kick',
-          offsetX: 4 + snap,
-          scaleY: 0.92,
-          slashArc: 'kick',
-        };
-      }
-
+      case 'light_punch':
+      case 'heavy_punch':
+      case 'light_kick':
       case 'heavy_kick': {
-        const p = attackPhase('heavy_kick');
+        const p = attackPhase(f.action);
+        const heavy = f.action === 'heavy_punch' || f.action === 'heavy_kick';
+        const pose = f.config.moves[f.action].spritePose;
         if (p.phase === 'startup') {
-          return { pose: 'crouch', offsetX: -8 * p.t, scaleY: 1.08 };
+          return {
+            pose: f.action === 'heavy_kick' ? 'crouch' : 'idle_2',
+            offsetX: (heavy ? -9 : -4) * p.t,
+            scaleY: heavy ? 0.96 : 1.02,
+          };
         }
-        const snap = p.phase === 'active' ? 12 : 12 * (1 - p.t);
+        const snap = (heavy ? 13 : 8) * (p.phase === 'active' ? 1 : 1 - p.t);
         return {
-          pose: p.phase === 'recovery' && p.t > 0.72 ? 'idle_1' : 'heavy_kick',
+          pose: p.phase === 'recovery' && p.t > 0.7 ? 'idle_1' : pose,
           offsetX: snap,
-          scaleX: p.phase === 'active' ? 1.06 : 1,
+          scaleX: p.phase === 'active' ? (heavy ? 1.06 : 1.04) : 1,
+        };
+      }
+
+      case 'crouch_lp':
+      case 'crouch_hp':
+      case 'crouch_lk':
+      case 'crouch_hk': {
+        const p = attackPhase(f.action);
+        const heavy = f.action === 'crouch_hp' || f.action === 'crouch_hk';
+        const pose = f.config.moves[f.action].spritePose;
+        if (p.phase === 'startup') {
+          return {
+            pose: 'crouch',
+            offsetX: (heavy ? -7 : -3) * p.t,
+            scaleY: 0.96,
+          };
+        }
+        const snap = (heavy ? 12 : 7) * (p.phase === 'active' ? 1 : 1 - p.t);
+        return {
+          pose: p.phase === 'recovery' && p.t > 0.72 ? 'crouch' : pose,
+          offsetX: snap,
+          scaleX: p.phase === 'active' ? (heavy ? 1.06 : 1.03) : 1,
+        };
+      }
+
+      case 'jump_lp':
+      case 'jump_hp':
+      case 'jump_lk':
+      case 'jump_hk': {
+        const p = attackPhase(f.action);
+        const heavy = f.action === 'jump_hp' || f.action === 'jump_hk';
+        const pose = f.config.moves[f.action].spritePose;
+        if (p.phase === 'startup') {
+          return { pose: 'jump', rotation: -0.08 * p.t };
+        }
+        return {
+          pose: p.phase === 'recovery' && p.t > 0.75 ? 'jump' : pose,
+          offsetX: p.phase === 'active' ? (heavy ? 8 : 5) : 0,
+          scaleX: p.phase === 'active' ? (heavy ? 1.06 : 1.03) : 1,
         };
       }
 
