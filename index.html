@@ -36,6 +36,94 @@
         <button id="btn-touch-mute" class="util-btn" type="button" aria-label="Alternar Som">🔊</button>
       </div>
 
+      <!-- Online Multiplayer Room Modal (Create Room / Join by Code / Live Lobby) -->
+      <div id="online-modal" class="online-modal hidden" role="dialog" aria-label="Modo Online">
+        <div class="online-card">
+          <div class="online-header">
+            <h2>RICHA ONLINE</h2>
+            <button id="btn-online-close" class="online-close" type="button">✕ SAIR</button>
+          </div>
+
+          <p id="online-status" class="online-status">CRIE UMA SALA OU ENTRE COM UM CÓDIGO</p>
+
+          <!-- Step 1: Create or Join -->
+          <div id="online-connect-view" class="online-section">
+            <div class="online-col">
+              <h3>CRIAR NOVA SALA</h3>
+              <button id="btn-create-room" class="online-btn primary" type="button">
+                + CRIAR SALA
+              </button>
+              <div id="room-code-box" class="room-code-box hidden">
+                <span class="room-code-label">CÓDIGO DA SALA:</span>
+                <div class="room-code-row">
+                  <strong id="room-code-display">-----</strong>
+                  <button id="btn-copy-code" class="online-btn small" type="button">COPIAR</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="online-divider">OU</div>
+
+            <div class="online-col">
+              <h3>ENTRAR NA SALA</h3>
+              <div class="join-row">
+                <input
+                  id="room-code-input"
+                  type="text"
+                  maxlength="6"
+                  placeholder="CÓDIGO"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button id="btn-join-room" class="online-btn accent" type="button">ENTRAR</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Connected Room Lobby -->
+          <div id="online-lobby-view" class="online-section hidden">
+            <div class="lobby-role-bar">
+              <span id="lobby-role-badge">PLAYER 1 (HOST)</span>
+              <span id="lobby-room-badge">SALA: -----</span>
+            </div>
+
+            <div class="lobby-fighters">
+              <div class="lobby-slot">
+                <span class="slot-title p1">P1 (HOST)</span>
+                <strong id="lobby-p1-name">KENJI</strong>
+                <span id="lobby-p1-ready" class="ready-pill">ESCOLHENDO...</span>
+              </div>
+              <span class="lobby-vs">VS</span>
+              <div class="lobby-slot">
+                <span class="slot-title p2">P2 (CONVIDADO)</span>
+                <strong id="lobby-p2-name">KURO</strong>
+                <span id="lobby-p2-ready" class="ready-pill">ESCOLHENDO...</span>
+              </div>
+            </div>
+
+            <div class="lobby-picker-label">ESCOLHA SEU LUTADOR:</div>
+            <div id="lobby-roster" class="lobby-roster">
+              <button class="roster-btn" data-fighter="kenji" type="button">KENJI</button>
+              <button class="roster-btn" data-fighter="kuro" type="button">KURO</button>
+              <button class="roster-btn" data-fighter="lula" type="button">LULA</button>
+              <button class="roster-btn" data-fighter="goku" type="button">GOKU</button>
+              <button class="roster-btn" data-fighter="khazan" type="button">KHAZAN</button>
+            </div>
+
+            <div class="lobby-arena-row">
+              <span>ARENA:</span>
+              <button id="btn-lobby-arena" class="online-btn small" type="button">
+                DOJO AO PÔR DO SOL
+              </button>
+            </div>
+
+            <button id="btn-lobby-ready" class="online-btn primary full" type="button">
+              PRONTO PARA LUTAR!
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Mobile Touch Controls Overlay: Left Analog Stick + Right Punch/Kick Icon Buttons -->
       <div id="touch-controls" aria-label="Controles Touch">
         <!-- Left Virtual Analog Joystick -->

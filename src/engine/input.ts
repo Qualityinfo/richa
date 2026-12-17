@@ -54,6 +54,10 @@ export class InputManager {
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      return;
+    }
     if (
       [
         'ArrowUp',

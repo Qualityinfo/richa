@@ -11,6 +11,7 @@ import {
   FighterId,
   FighterRuntime,
   GameMode,
+  InputSnapshot,
   MoveData,
   MoveType,
   Particle,
@@ -20,6 +21,7 @@ import {
 import { CpuAI } from './ai';
 import { ArcadeAudio } from './audio';
 import { InputManager } from './input';
+import { NetworkFightState } from './online';
 
 export type RoundPhase = 'intro' | 'fighting' | 'ko_slowmo' | 'round_over' | 'match_over';
 
@@ -82,6 +84,9 @@ export class FightSimulation {
   private ai = new CpuAI();
   private koSlowCounter = 0;
   private trainingHealDelay = 0;
+  private remoteP2Snap: InputSnapshot | null = null;
+  private remoteP2Special = false;
+  private sfxQueue: string[] = [];
 
   constructor(
     p1Id: FighterId,
@@ -208,6 +213,127 @@ export class FightSimulation {
     return null;
   }
 
+  public setRemoteP2Input(snap: InputSnapshot, specialPressed: boolean): void {
+    if (!this.remoteP2Snap) {
+      this.remoteP2Snap = { ...snap };
+    } else {
+      // Preserve edge-triggered button presses until Host consumes them
+      this.remoteP2Snap = {
+        ...snap,
+        lpPressed: this.remoteP2Snap.lpPressed || snap.lpPressed,
+        hpPressed: this.remoteP2Snap.hpPressed || snap.hpPressed,
+        lkPressed: this.remoteP2Snap.lkPressed || snap.lkPressed,
+        hkPressed: this.remoteP2Snap.hkPressed || snap.hkPressed,
+        upPressed: this.remoteP2Snap.upPressed || snap.upPressed,
+      };
+    }
+    if (specialPressed) this.remoteP2Special = true;
+  }
+
+  public exportNetworkState(): NetworkFightState {
+    const sfxEvents = this.sfxQueue.splice(0, this.sfxQueue.length);
+    return {
+      fighters: [
+        {
+          x: this.fighters[0].x,
+          y: this.fighters[0].y,
+          vx: this.fighters[0].vx,
+          vy: this.fighters[0].vy,
+          facing: this.fighters[0].facing,
+          hp: this.fighters[0].hp,
+          displayHp: this.fighters[0].displayHp,
+          meter: this.fighters[0].meter,
+          roundsWon: this.fighters[0].roundsWon,
+          action: this.fighters[0].action,
+          actionFrame: this.fighters[0].actionFrame,
+          stunFrames: this.fighters[0].stunFrames,
+          walkDistance: this.fighters[0].walkDistance,
+          comboCount: this.fighters[0].comboCount,
+          flashFrames: this.fighters[0].flashFrames,
+        },
+        {
+          x: this.fighters[1].x,
+          y: this.fighters[1].y,
+          vx: this.fighters[1].vx,
+          vy: this.fighters[1].vy,
+          facing: this.fighters[1].facing,
+          hp: this.fighters[1].hp,
+          displayHp: this.fighters[1].displayHp,
+          meter: this.fighters[1].meter,
+          roundsWon: this.fighters[1].roundsWon,
+          action: this.fighters[1].action,
+          actionFrame: this.fighters[1].actionFrame,
+          stunFrames: this.fighters[1].stunFrames,
+          walkDistance: this.fighters[1].walkDistance,
+          comboCount: this.fighters[1].comboCount,
+          flashFrames: this.fighters[1].flashFrames,
+        },
+      ],
+      projectiles: this.projectiles.map((p) => ({ ...p })),
+      beams: this.beams.map((b) => ({ ...b })),
+      roundNumber: this.roundNumber,
+      phase: this.phase,
+      roundTimerFrames: this.roundTimerFrames,
+      bannerText: this.bannerText,
+      bannerSubtext: this.bannerSubtext,
+      winnerSlot: this.winnerSlot,
+      superFlashFrames: this.superFlashFrames,
+      shakeFrames: this.shakeFrames,
+      shakeIntensity: this.shakeIntensity,
+      sfxEvents,
+    };
+  }
+
+  public applyNetworkState(state: NetworkFightState): void {
+    this.updateParticles();
+    for (let i = 0; i < 2; i++) {
+      const f = this.fighters[i];
+      const nf = state.fighters[i];
+      if (nf.hp < f.hp) {
+        this.spawnHitSparks(nf.x, FLOOR_Y + nf.y - 110, '#fde047', 10);
+      }
+      f.x = nf.x;
+      f.y = nf.y;
+      f.vx = nf.vx;
+      f.vy = nf.vy;
+      f.facing = nf.facing;
+      f.hp = nf.hp;
+      f.displayHp = nf.displayHp;
+      f.meter = nf.meter;
+      f.roundsWon = nf.roundsWon;
+      f.action = nf.action;
+      f.actionFrame = nf.actionFrame;
+      f.stunFrames = nf.stunFrames;
+      f.walkDistance = nf.walkDistance;
+      f.comboCount = nf.comboCount;
+      f.flashFrames = nf.flashFrames;
+    }
+
+    this.projectiles = state.projectiles;
+    this.beams = state.beams;
+    this.roundNumber = state.roundNumber;
+    this.phase = state.phase;
+    this.roundTimerFrames = state.roundTimerFrames;
+    this.bannerText = state.bannerText;
+    this.bannerSubtext = state.bannerSubtext;
+    this.winnerSlot = state.winnerSlot;
+    this.superFlashFrames = state.superFlashFrames;
+    this.shakeFrames = state.shakeFrames;
+    this.shakeIntensity = state.shakeIntensity;
+
+    for (const sfx of state.sfxEvents) {
+      if (sfx === 'hit_heavy') this.audio.hit(true);
+      else if (sfx === 'hit_light') this.audio.hit(false);
+      else if (sfx === 'block') this.audio.block();
+      else if (sfx === 'ko') this.audio.ko();
+      else if (sfx === 'round') this.audio.roundStart();
+      else if (sfx === 'victory') this.audio.victory();
+      else if (sfx === 'sp_fire') this.audio.specialFireball();
+      else if (sfx === 'sp_thunder') this.audio.specialThunder();
+      else if (sfx === 'sp_kame') this.audio.specialKamehameha();
+    }
+  }
+
   public update(input: InputManager): void {
     // Update particles & smooth HP bars always
     this.updateParticles();
@@ -321,6 +447,27 @@ export class FightSimulation {
 
     if (this.mode === 'versus') {
       p2Rec = input.recordPlayerInput(1, p2Snap, this.fighters[1].facing);
+    } else if (this.mode === 'online') {
+      if (this.remoteP2Snap) {
+        p2Snap = { ...this.remoteP2Snap };
+        // Clear consumed edge flags
+        this.remoteP2Snap.lpPressed = false;
+        this.remoteP2Snap.hpPressed = false;
+        this.remoteP2Snap.lkPressed = false;
+        this.remoteP2Snap.hkPressed = false;
+        this.remoteP2Snap.upPressed = false;
+      } else {
+        p2Snap = {
+          left: false, right: false, up: false, down: false,
+          lp: false, hp: false, lk: false, hk: false,
+          lpPressed: false, hpPressed: false, lkPressed: false, hkPressed: false, upPressed: false,
+        };
+      }
+      p2Rec = input.recordPlayerInput(1, p2Snap, this.fighters[1].facing);
+      if (this.remoteP2Special) {
+        p2Rec.qcfDetected = true;
+        this.remoteP2Special = false;
+      }
     } else if (this.mode === 'cpu') {
       const aiOut = this.ai.computeInput(
         this.fighters[1],
@@ -661,10 +808,13 @@ export class FightSimulation {
       this.shakeIntensity = 6;
       if (f.config.id === 'kuro') {
         this.audio.specialThunder();
+        this.sfxQueue.push('sp_thunder');
       } else if (f.config.id === 'goku') {
         this.audio.specialKamehameha();
+        this.sfxQueue.push('sp_kame');
       } else {
         this.audio.specialFireball();
+        this.sfxQueue.push('sp_fire');
       }
       // Dramatic ring burst around fighter
       this.particles.push({
@@ -1001,6 +1151,7 @@ export class FightSimulation {
       att.meter = Math.min(100, att.meter + move.meterGainBlock);
       def.meter = Math.min(100, def.meter + 6);
       this.audio.block();
+      this.sfxQueue.push('block');
       this.spawnBlockSparks(impactX, impactY);
     } else {
       // Combo scaling
@@ -1033,6 +1184,7 @@ export class FightSimulation {
       def.meter = Math.min(100, def.meter + Math.round(dmg * 0.1));
 
       this.audio.hit(heavy);
+      this.sfxQueue.push(heavy ? 'hit_heavy' : 'hit_light');
       this.spawnHitSparks(
         impactX,
         impactY,
@@ -1057,6 +1209,7 @@ export class FightSimulation {
           this.shakeFrames = 20;
           this.shakeIntensity = 12;
           this.audio.ko();
+          this.sfxQueue.push('ko');
         }
       }
     }

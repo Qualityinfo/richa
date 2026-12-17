@@ -343,7 +343,8 @@ export class ArcadeRenderer {
     arenaId: ArenaId,
     inputHistoryP1: InputHistoryEntry[],
     muted: boolean,
-    tick: number
+    tick: number,
+    onlinePingMs?: number
   ): void {
     const ctx = this.ctx;
     ctx.save();
@@ -497,7 +498,7 @@ export class ArcadeRenderer {
     ctx.restore();
 
     // 7. HUD (unshaken)
-    this.drawHud(sim, inputHistoryP1, muted, tick);
+    this.drawHud(sim, inputHistoryP1, muted, tick, onlinePingMs);
 
     // 8. Center Banner (ROUND 1, FIGHT!, K.O.!, WINS)
     if (sim.bannerText) {
@@ -657,7 +658,8 @@ export class ArcadeRenderer {
     sim: FightSimulation,
     inputHistoryP1: InputHistoryEntry[],
     muted: boolean,
-    tick: number
+    tick: number,
+    onlinePingMs?: number
   ): void {
     const ctx = this.ctx;
     const [p1, p2] = sim.fighters;
@@ -759,12 +761,16 @@ export class ArcadeRenderer {
         2
       );
     } else {
+      const onlineTag =
+        sim.mode === 'online'
+          ? `ONLINE • PING ${onlinePingMs ?? 0}ms  |  `
+          : '';
       this.drawText(
-        `[M] SOM: ${muted ? 'OFF' : 'ON'}  |  [ESC] MENU`,
+        `${onlineTag}[M] SOM: ${muted ? 'OFF' : 'ON'}  |  [ESC] MENU`,
         STAGE_WIDTH / 2,
         STAGE_HEIGHT - 12,
         8,
-        '#cbd5e1',
+        sim.mode === 'online' ? '#38bdf8' : '#cbd5e1',
         'center',
         '#000',
         2
@@ -904,25 +910,26 @@ export class ArcadeRenderer {
     const items = [
       { label: '1P VS CPU', desc: 'LUTE CONTRA A INTELIGÊNCIA ARTIFICIAL' },
       { label: '2P LOCAL', desc: 'MESMO TECLADO (WASD VS SETAS)' },
+      { label: 'ONLINE (SALA)', desc: 'CRIE UMA SALA OU ENTRE COM CÓDIGO' },
       { label: 'MODO TREINO', desc: 'HISTÓRICO DE INPUTS E HITBOXES' },
     ];
 
     items.forEach((item, idx) => {
-      const y = 248 + idx * 54;
+      const y = 216 + idx * 46;
       const active = idx === selectedIdx;
       ctx.save();
       ctx.fillStyle = active ? 'rgba(250, 204, 21, 0.22)' : 'rgba(15, 23, 42, 0.72)';
       ctx.strokeStyle = active ? '#fde047' : '#475569';
       ctx.lineWidth = active ? 3 : 2;
-      ctx.fillRect(STAGE_WIDTH / 2 - 170, y - 20, 340, 40);
-      ctx.strokeRect(STAGE_WIDTH / 2 - 170, y - 20, 340, 40);
+      ctx.fillRect(STAGE_WIDTH / 2 - 175, y - 18, 350, 36);
+      ctx.strokeRect(STAGE_WIDTH / 2 - 175, y - 18, 350, 36);
       ctx.restore();
 
       this.drawText(
         `${active ? '▶ ' : ''}${item.label}`,
         STAGE_WIDTH / 2,
         y,
-        15,
+        14,
         active ? '#fde047' : '#f8fafc',
         'center',
         '#000',
@@ -933,7 +940,7 @@ export class ArcadeRenderer {
     this.drawText(
       items[selectedIdx].desc,
       STAGE_WIDTH / 2,
-      422,
+      416,
       9,
       '#94a3b8',
       'center',

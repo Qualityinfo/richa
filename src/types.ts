@@ -1,7 +1,7 @@
 export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan';
 export type ArenaId = 'dojo' | 'rooftop';
-export type GameMode = 'cpu' | 'versus' | 'training';
-export type ScreenState = 'title' | 'select' | 'vs' | 'fight' | 'result';
+export type GameMode = 'cpu' | 'versus' | 'training' | 'online';
+export type ScreenState = 'title' | 'select' | 'lobby' | 'vs' | 'fight' | 'result';
 
 export type AttackButton = 'LP' | 'HP' | 'LK' | 'HK';
 

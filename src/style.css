@@ -332,3 +332,285 @@ body.touch-enabled #touch-controls {
     height: 24px;
   }
 }
+
+/* ── Online Room Modal ── */
+.hidden {
+  display: none !important;
+}
+
+.online-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(3, 7, 18, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.online-card {
+  width: min(560px, 96vw);
+  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+  border: 3px solid #fde047;
+  border-radius: 12px;
+  padding: 18px;
+  color: #f8fafc;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 24px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.online-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 10px;
+}
+
+.online-header h2 {
+  font-size: 16px;
+  color: #fde047;
+}
+
+.online-close {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #f8fafc;
+  background: #334155;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.online-status {
+  font-size: 9px;
+  line-height: 1.6;
+  color: #38bdf8;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.online-status.error {
+  color: #fb7185;
+  border-color: #e11d48;
+}
+
+.online-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.online-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.online-col h3 {
+  font-size: 10px;
+  color: #cbd5e1;
+}
+
+.online-divider {
+  text-align: center;
+  font-size: 9px;
+  color: #64748b;
+}
+
+.online-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.1s ease;
+}
+
+.online-btn:active {
+  transform: scale(0.96);
+}
+
+.online-btn.primary {
+  background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+  border-color: #fef08a;
+  color: #090d16;
+}
+
+.online-btn.accent {
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.online-btn.small {
+  font-size: 8px;
+  padding: 8px 10px;
+}
+
+.online-btn.full {
+  width: 100%;
+}
+
+.room-code-box {
+  background: rgba(250, 204, 21, 0.12);
+  border: 2px dashed #fde047;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.room-code-label {
+  font-size: 8px;
+  color: #cbd5e1;
+}
+
+.room-code-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#room-code-display {
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: #fde047;
+}
+
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+
+#room-code-input {
+  flex: 1;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #020617;
+  color: #fde047;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#room-code-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.lobby-role-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #94a3b8;
+}
+
+.lobby-fighters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.lobby-slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot-title {
+  font-size: 8px;
+}
+.slot-title.p1 {
+  color: #fde047;
+}
+.slot-title.p2 {
+  color: #38bdf8;
+}
+
+.lobby-slot strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.ready-pill {
+  font-size: 7px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.ready-pill.ready {
+  background: #15803d;
+  color: #dcfce7;
+}
+
+.lobby-vs {
+  font-size: 14px;
+  color: #ef4444;
+}
+
+.lobby-picker-label {
+  font-size: 8px;
+  color: #cbd5e1;
+}
+
+.lobby-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roster-btn {
+  flex: 1 1 88px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 9px 6px;
+  border-radius: 6px;
+  border: 2px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.roster-btn.selected {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde047;
+}
+
+.lobby-arena-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #cbd5e1;
+}
+
