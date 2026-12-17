@@ -1,6 +1,7 @@
 import { ARENAS, FIGHTERS, FLOOR_Y, STAGE_HEIGHT, STAGE_WIDTH } from '../data/fighters';
 import {
   ArenaId,
+  BeamEffect,
   FighterId,
   FighterRuntime,
   GameMode,
@@ -480,9 +481,12 @@ export class ArcadeRenderer {
       }
     }
 
-    // 5. Projectiles (Kenji Hadou Wave)
+    // 5. Projectiles & Continuous Beams (Hadou Wave, IMPOSTO, Kamehameha!)
     for (const p of sim.projectiles) {
       this.drawProjectile(p);
+    }
+    for (const b of sim.beams) {
+      this.drawBeam(b);
     }
 
     // 6. Particles
@@ -527,6 +531,47 @@ export class ArcadeRenderer {
 
     // Subtle CRT scanlines
     this.drawScanlines();
+  }
+
+  private drawBeam(b: BeamEffect): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    const frameIdx = (Math.floor(b.age / 3) % 2) + 1;
+    const seg = this.assets.vfx[`kame_beam_${frameIdx}`];
+    const head = this.assets.vfx[`kame_head_${frameIdx}`];
+    const fade = b.age > b.duration - 8 ? Math.max(0, (b.duration - b.age) / 8) : 1;
+    const scaleY = (0.9 + Math.sin(b.age * 0.9) * 0.12) * fade;
+
+    ctx.globalAlpha = fade;
+    ctx.translate(Math.round(b.x), Math.round(b.y));
+    ctx.scale(b.facing, scaleY);
+
+    // Outer DBZ blue energy aura
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+    ctx.fillRect(0, -b.height * 0.72, b.length, b.height * 1.44);
+
+    // Tiled 16-bit Kamehameha beam body
+    if (seg) {
+      for (let bx = 0; bx < b.length; bx += seg.width) {
+        const drawW = Math.min(seg.width, b.length - bx);
+        ctx.drawImage(seg, 0, 0, drawW, seg.height, bx, -seg.height / 2, drawW, seg.height);
+      }
+    } else {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, -b.height / 2, b.length, b.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, -b.height * 0.25, b.length, b.height * 0.5);
+    }
+
+    // Blazing origin sphere at palms + leading energy head
+    if (head) {
+      ctx.drawImage(head, -head.width * 0.38, -head.height / 2);
+      ctx.drawImage(head, b.length - head.width * 0.52, -head.height / 2);
+    }
+
+    ctx.restore();
   }
 
   private drawProjectile(p: Projectile): void {
@@ -969,11 +1014,11 @@ export class ArcadeRenderer {
       3
     );
 
-    // Fighter buttons (3 fighters!)
-    const roster: FighterId[] = ['kenji', 'kuro', 'lula'];
+    // Fighter buttons (4 fighters: KENJI, KURO, LULA, GOKU!)
+    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku'];
     roster.forEach((fid, idx) => {
-      const boxW = 86;
-      const gap = 8;
+      const boxW = 68;
+      const gap = 6;
       const totalW = roster.length * boxW + (roster.length - 1) * gap;
       const bx = Math.round(cx - totalW / 2 + idx * (boxW + gap));
       const by = 122;
@@ -987,7 +1032,7 @@ export class ArcadeRenderer {
       ctx.strokeRect(bx, by, boxW, 70);
       ctx.restore();
 
-      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 26, 10, '#ffffff', 'center', '#000', 3);
+      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 26, 9, '#ffffff', 'center', '#000', 3);
       this.drawText(
         isP1 && isP2 ? 'P1/P2' : isP1 ? 'P1' : isP2 ? 'P2' : '',
         bx + boxW / 2,

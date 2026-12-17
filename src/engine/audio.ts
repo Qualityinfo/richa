@@ -120,6 +120,14 @@ export class ArcadeAudio {
     this.playNoise(0.26, 0.24, 2400, 0.02);
   }
 
+  public specialKamehameha(): void {
+    // Rising DBZ charge -> massive continuous beam roar
+    this.playTone(180, 960, 0.25, 'sawtooth', 0.16, 0);
+    this.playTone(320, 1280, 0.25, 'triangle', 0.14, 0.04);
+    this.playTone(160, 90, 0.58, 'sawtooth', 0.24, 0.22);
+    this.playNoise(0.55, 0.24, 1500, 0.22);
+  }
+
   public ko(): void {
     this.playTone(220, 45, 0.55, 'sawtooth', 0.28);
     this.playNoise(0.45, 0.28, 500);

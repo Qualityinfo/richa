@@ -1,4 +1,4 @@
-export type FighterId = 'kenji' | 'kuro' | 'lula';
+export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku';
 export type ArenaId = 'dojo' | 'rooftop';
 export type GameMode = 'cpu' | 'versus' | 'training';
 export type ScreenState = 'title' | 'select' | 'vs' | 'fight' | 'result';
@@ -100,6 +100,7 @@ export interface MoveData {
   hitbox: { ox: number; oy: number; w: number; h: number };
   cancelableInto: MoveType[];
   isProjectile?: boolean;
+  isBeam?: boolean;
   dashSpeed?: number;
   knockdown?: boolean;
   isCrouch?: boolean;
@@ -209,6 +210,23 @@ export interface Projectile {
   pushback: number;
   color: string;
   age: number;
+  active: boolean;
+}
+
+export interface BeamEffect {
+  ownerSlot: 0 | 1;
+  x: number;
+  y: number;
+  facing: 1 | -1;
+  length: number;
+  maxLength: number;
+  height: number;
+  age: number;
+  duration: number;
+  hitCooldown: number;
+  hitsRemaining: number;
+  damagePerHit: number;
+  chipPerHit: number;
   active: boolean;
 }
 

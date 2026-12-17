@@ -400,6 +400,41 @@ export const FIGHTERS: Record<FighterId, FighterConfig> = {
       },
     }),
   },
+  goku: {
+    id: 'goku',
+    name: 'GOKU',
+    title: 'SAIYAJIN CLÁSSICO',
+    specialName: 'KAMEHAMEHA! (↓↘→ + ATK)',
+    accentColor: '#f97316',
+    secondaryColor: '#38bdf8',
+    maxHp: 980,
+    walkSpeed: 5.1,
+    backWalkSpeed: 4.1,
+    jumpVelocity: -17.0,
+    gravity: 0.86,
+    scale: 1.06,
+    moves: buildStandardMoveSet({
+      speedOffset: -1,
+      damageMult: 0.98,
+      special: {
+        label: 'KAMEHAMEHA!',
+        startup: 16,
+        active: 36,
+        recovery: 20,
+        damage: 38, // 5 multi-hits = 190 total damage!
+        chipDamage: 8,
+        hitstun: 18,
+        blockstun: 14,
+        hitstop: 4,
+        pushback: 8,
+        meterGainHit: 0,
+        meterGainBlock: 0,
+        meterCost: 100,
+        hitbox: { ox: 42, oy: -130, w: 800, h: 68 },
+        isBeam: true,
+      },
+    }),
+  },
 };
 
 export const ARENAS = [

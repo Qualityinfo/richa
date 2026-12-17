@@ -6,6 +6,7 @@ import {
 } from '../data/fighters';
 import {
   AttackButton,
+  BeamEffect,
   FighterAction,
   FighterId,
   FighterRuntime,
@@ -60,6 +61,7 @@ function rectsOverlap(a: Rect, b: Rect): boolean {
 export class FightSimulation {
   public fighters: [FighterRuntime, FighterRuntime];
   public projectiles: Projectile[] = [];
+  public beams: BeamEffect[] = [];
   public particles: Particle[] = [];
   public mode: GameMode;
   public roundNumber = 1;
@@ -126,6 +128,7 @@ export class FightSimulation {
   public startRound(num: number): void {
     this.roundNumber = num;
     this.projectiles = [];
+    this.beams = [];
     this.particles = [];
     this.hitstopFrames = 0;
     this.superFlashFrames = 0;
@@ -188,7 +191,7 @@ export class FightSimulation {
   public getActiveHitbox(f: FighterRuntime): Rect | null {
     if (!isAttackAction(f.action)) return null;
     const move = f.config.moves[f.action];
-    if (move.isProjectile) return null;
+    if (move.isProjectile || move.isBeam) return null;
     if (
       f.actionFrame >= move.startup &&
       f.actionFrame < move.startup + move.active
@@ -369,8 +372,9 @@ export class FightSimulation {
     // Resolve pushbox collision so fighters don't overlap
     this.resolvePushboxes();
 
-    // Update projectiles
+    // Update projectiles & continuous beams (Kamehameha)
     this.updateProjectiles();
+    this.updateBeams(p1Snap, p2Snap);
 
     // Check melee & projectile hits
     if (this.phase === 'fighting') {
@@ -510,14 +514,18 @@ export class FightSimulation {
         return;
       }
 
-      // Special projectile spawn (Kenji / Lula)
+      // Special projectile spawn (Kenji / Lula) or continuous beam spawn (Goku Kamehameha!)
       if (
-        move.isProjectile &&
+        (move.isProjectile || move.isBeam) &&
         !f.moveHasSpawnedProjectile &&
         f.actionFrame >= move.startup
       ) {
         f.moveHasSpawnedProjectile = true;
-        this.spawnProjectile(f, move);
+        if (move.isBeam) {
+          this.spawnBeam(f, move);
+        } else {
+          this.spawnProjectile(f, move);
+        }
       }
 
       // Special electric dash (Kuro)
@@ -653,6 +661,8 @@ export class FightSimulation {
       this.shakeIntensity = 6;
       if (f.config.id === 'kuro') {
         this.audio.specialThunder();
+      } else if (f.config.id === 'goku') {
+        this.audio.specialKamehameha();
       } else {
         this.audio.specialFireball();
       }
@@ -680,6 +690,93 @@ export class FightSimulation {
         f.vx = f.facing * (move.isCrouch ? 3.5 : 4.5);
       }
     }
+  }
+
+  private spawnBeam(f: FighterRuntime, move: MoveData): void {
+    this.shakeFrames = 26;
+    this.shakeIntensity = 7;
+    this.beams.push({
+      ownerSlot: f.slot,
+      x: f.x + f.facing * 44,
+      y: FLOOR_Y + f.y - 96,
+      facing: f.facing,
+      length: 48,
+      maxLength: 880,
+      height: 64,
+      age: 0,
+      duration: move.active,
+      hitCooldown: 0,
+      hitsRemaining: 5,
+      damagePerHit: move.damage,
+      chipPerHit: move.chipDamage,
+      active: true,
+    });
+  }
+
+  private updateBeams(
+    p1Snap: ReturnType<InputManager['getSnapshot']>,
+    p2Snap: ReturnType<InputManager['getSnapshot']>
+  ): void {
+    for (const b of this.beams) {
+      if (!b.active) continue;
+      b.age++;
+      b.length = Math.min(b.maxLength, b.length + 46);
+      if (b.hitCooldown > 0) b.hitCooldown--;
+
+      // Continuous energy sparks along the beam
+      if (b.age % 2 === 0) {
+        const rx = b.x + b.facing * (Math.random() * b.length);
+        this.particles.push({
+          x: rx,
+          y: b.y + (Math.random() - 0.5) * b.height,
+          vx: b.facing * (3 + Math.random() * 5),
+          vy: (Math.random() - 0.5) * 3,
+          size: 4 + Math.random() * 5,
+          color: Math.random() < 0.5 ? '#ffffff' : '#38bdf8',
+          alpha: 0.95,
+          life: 0,
+          maxLife: 10,
+          kind: 'spark',
+        });
+      }
+
+      // Multi-hit collision check
+      if (this.phase === 'fighting' && b.hitsRemaining > 0 && b.hitCooldown === 0) {
+        const att = this.fighters[b.ownerSlot];
+        const def = this.fighters[b.ownerSlot === 0 ? 1 : 0];
+        const defSnap = def.slot === 0 ? p1Snap : p2Snap;
+
+        if (def.action !== 'knockdown' && def.action !== 'ko') {
+          const beamRect: Rect = {
+            x: b.facing === 1 ? b.x : b.x - b.length,
+            y: b.y - b.height / 2,
+            w: b.length,
+            h: b.height,
+          };
+          const hurtbox = this.getHurtbox(def);
+          if (rectsOverlap(beamRect, hurtbox)) {
+            b.hitsRemaining--;
+            b.hitCooldown = 6;
+            const move = att.config.moves.special;
+            const guard = this.evaluateBlock(def, defSnap, move.hitHeight);
+            this.applyHit(
+              att,
+              def,
+              move,
+              guard.blocked,
+              guard.crouchBlock,
+              def.x,
+              b.y
+            );
+          }
+        }
+      }
+
+      if (b.age >= b.duration) {
+        b.active = false;
+      }
+    }
+    this.beams = this.beams.filter((b) => b.active);
   }
 
   private spawnProjectile(f: FighterRuntime, move: MoveData): void {

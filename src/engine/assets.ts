@@ -28,12 +28,13 @@ export async function loadAllAssets(): Promise<LoadedAssets> {
     kenji: {},
     kuro: {},
     lula: {},
+    goku: {},
   };
   const vfx: Record<string, HTMLImageElement> = {};
 
   const promises: Promise<void>[] = [];
 
-  for (const fighterId of ['kenji', 'kuro', 'lula'] as FighterId[]) {
+  for (const fighterId of ['kenji', 'kuro', 'lula', 'goku'] as FighterId[]) {
     const entries = manifest[fighterId] || {};
     for (const [pose, entry] of Object.entries(entries) as [string, SpriteEntry][]) {
       promises.push(

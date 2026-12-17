@@ -36,7 +36,7 @@ async function bootstrap() {
   let sim: FightSimulation | null = null;
   let tick = 0;
 
-  const roster: FighterId[] = ['kenji', 'kuro', 'lula'];
+  const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku'];
   const arenaIds: ArenaId[] = ARENAS.map((a) => a.id);
 
   function startMatch() {
