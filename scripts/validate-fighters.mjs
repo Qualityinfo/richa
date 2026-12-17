@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const PROJECT_DIR =
-  'C:\\Users\\Aluno-Quality\\.gemini\\antigravity\\scratch\\arcade-fighter';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PROJECT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(PROJECT_DIR, 'public');
 const MANIFEST_PATH = path.join(PUBLIC_DIR, 'assets', 'sprites', 'manifest.json');
 
