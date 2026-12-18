@@ -8,6 +8,7 @@ Jogo de luta 2D estilo arcade 16-bit construído em **HTML5 Canvas + TypeScript 
 - **LULA** (*Faixa Presidencial*) — Lutador com faixa presidencial • Especial: **IMPOSTO!** (`↓ ↘ → + Ataque`)
 - **GOKU** (*Saiyajin Clássico*) — Ágil com Bastão Mágico • Especial: **KAMEHAMEHA!** (`↓ ↘ → + Ataque`, raio contínuo multi-hit)
 - **KHAZAN** (*Primeiro Berserker*) — Guerreiro com espadão amaldiçoado • Especial: **Fúria Carmesim** (`↓ ↘ → + Ataque`)
+- **VEGETA** (*Ultra Ego*) — Saiyajin com aura roxa • Especial: **BIG BANG ATTACK!** (`↓ ↘ → + Ataque`, raio de luz roxo multi-hit)
 
 ## Mecânicas Arcade
 - **13 golpes por lutador**: Soco Fraco, Soco Forte, Chute Fraco, Chute Forte, Soco Agachado (F/F), Chute Baixo (*low*), **Rasteira Forte** (*knockdown*), Soco Aéreo, **Voadora** (*overhead* com *landing cancel*) e **Golpe Especial**.

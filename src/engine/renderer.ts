@@ -540,8 +540,10 @@ export class ArcadeRenderer {
     ctx.imageSmoothingEnabled = false;
 
     const frameIdx = (Math.floor(b.age / 3) % 2) + 1;
-    const seg = this.assets.vfx[`kame_beam_${frameIdx}`];
-    const head = this.assets.vfx[`kame_head_${frameIdx}`];
+    const prefix = b.beamPrefix || 'kame';
+    const isBigBang = prefix === 'bigbang';
+    const seg = this.assets.vfx[`${prefix}_beam_${frameIdx}`];
+    const head = this.assets.vfx[`${prefix}_head_${frameIdx}`];
     const fade = b.age > b.duration - 8 ? Math.max(0, (b.duration - b.age) / 8) : 1;
     const scaleY = (0.9 + Math.sin(b.age * 0.9) * 0.12) * fade;
 
@@ -549,24 +551,26 @@ export class ArcadeRenderer {
     ctx.translate(Math.round(b.x), Math.round(b.y));
     ctx.scale(b.facing, scaleY);
 
-    // Outer DBZ blue energy aura
-    ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+    // Outer DBZ energy aura (Purple for Big Bang Attack, Blue for Kamehameha)
+    ctx.fillStyle = isBigBang
+      ? 'rgba(168, 85, 247, 0.42)'
+      : 'rgba(14, 165, 233, 0.35)';
     ctx.fillRect(0, -b.height * 0.72, b.length, b.height * 1.44);
 
-    // Tiled 16-bit Kamehameha beam body
+    // Tiled 16-bit energy beam body
     if (seg) {
       for (let bx = 0; bx < b.length; bx += seg.width) {
         const drawW = Math.min(seg.width, b.length - bx);
         ctx.drawImage(seg, 0, 0, drawW, seg.height, bx, -seg.height / 2, drawW, seg.height);
       }
     } else {
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = isBigBang ? '#a855f7' : '#38bdf8';
       ctx.fillRect(0, -b.height / 2, b.length, b.height);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, -b.height * 0.25, b.length, b.height * 0.5);
     }
 
-    // Blazing origin sphere at palms + leading energy head
+    // Blazing origin sphere at palm + leading energy head
     if (head) {
       ctx.drawImage(head, -head.width * 0.38, -head.height / 2);
       ctx.drawImage(head, b.length - head.width * 0.52, -head.height / 2);
@@ -1025,15 +1029,15 @@ export class ArcadeRenderer {
       3
     );
 
-    // Fighter buttons (5 fighters in crisp 3+2 arcade grid!)
-    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan'];
+    // Fighter buttons (6 fighters in crisp 3x2 arcade grid!)
+    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan', 'vegeta'];
     roster.forEach((fid, idx) => {
       const boxW = 90;
       const boxH = 44;
       const gapX = 8;
       const gapY = 8;
       const isRow2 = idx >= 3;
-      const rowCols = isRow2 ? 2 : 3;
+      const rowCols = 3;
       const colInRow = isRow2 ? idx - 3 : idx;
       const rowW = rowCols * boxW + (rowCols - 1) * gapX;
       const bx = Math.round(cx - rowW / 2 + colInRow * (boxW + gapX));

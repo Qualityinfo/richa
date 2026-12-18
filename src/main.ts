@@ -38,7 +38,7 @@ async function bootstrap() {
   let sim: FightSimulation | null = null;
   let tick = 0;
 
-  const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan'];
+  const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan', 'vegeta'];
   const arenaIds: ArenaId[] = ARENAS.map((a) => a.id);
 
   // ── Online Lobby DOM Elements ──

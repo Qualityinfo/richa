@@ -142,7 +142,8 @@ export class CpuAI {
         (me.config.id === 'kenji' ||
           me.config.id === 'lula' ||
           me.config.id === 'goku' ||
-          me.config.id === 'khazan') &&
+          me.config.id === 'khazan' ||
+          me.config.id === 'vegeta') &&
         dist > 140
       ) {
         this.wantSpecial = false;

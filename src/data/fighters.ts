@@ -472,6 +472,43 @@ export const FIGHTERS: Record<FighterId, FighterConfig> = {
       },
     }),
   },
+  vegeta: {
+    id: 'vegeta',
+    name: 'VEGETA',
+    title: 'ULTRA EGO',
+    specialName: 'BIG BANG ATTACK (↓↘→ + ATK)',
+    accentColor: '#a855f7',
+    secondaryColor: '#c084fc',
+    maxHp: 1050,
+    walkSpeed: 4.9,
+    backWalkSpeed: 3.9,
+    jumpVelocity: -16.8,
+    gravity: 0.86,
+    scale: 1.06,
+    moves: buildStandardMoveSet({
+      speedOffset: -1,
+      damageMult: 1.06,
+      reachBonus: 6,
+      heavyPunchLabel: 'SOCO DO EGO',
+      special: {
+        label: 'BIG BANG ATTACK!',
+        startup: 15,
+        active: 36,
+        recovery: 20,
+        damage: 40, // 5 multi-hits = 200 total damage!
+        chipDamage: 9,
+        hitstun: 19,
+        blockstun: 14,
+        hitstop: 4,
+        pushback: 9,
+        meterGainHit: 0,
+        meterGainBlock: 0,
+        meterCost: 100,
+        hitbox: { ox: 46, oy: -136, w: 820, h: 72 },
+        isBeam: true,
+      },
+    }),
+  },
 };
 
 export const ARENAS = [

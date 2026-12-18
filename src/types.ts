@@ -1,4 +1,4 @@
-export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan';
+export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan' | 'vegeta';
 export type ArenaId = 'dojo' | 'rooftop';
 export type GameMode = 'cpu' | 'versus' | 'training' | 'online';
 export type ScreenState = 'title' | 'select' | 'lobby' | 'vs' | 'fight' | 'result';
@@ -215,6 +215,7 @@ export interface Projectile {
 
 export interface BeamEffect {
   ownerSlot: 0 | 1;
+  beamPrefix: 'kame' | 'bigbang';
   x: number;
   y: number;
   facing: 1 | -1;

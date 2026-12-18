@@ -809,7 +809,7 @@ export class FightSimulation {
       if (f.config.id === 'kuro') {
         this.audio.specialThunder();
         this.sfxQueue.push('sp_thunder');
-      } else if (f.config.id === 'goku') {
+      } else if (f.config.id === 'goku' || f.config.id === 'vegeta') {
         this.audio.specialKamehameha();
         this.sfxQueue.push('sp_kame');
       } else {
@@ -843,16 +843,18 @@ export class FightSimulation {
   }
 
   private spawnBeam(f: FighterRuntime, move: MoveData): void {
-    this.shakeFrames = 26;
-    this.shakeIntensity = 7;
+    const isBigBang = f.config.id === 'vegeta';
+    this.shakeFrames = 28;
+    this.shakeIntensity = isBigBang ? 8 : 7;
     this.beams.push({
       ownerSlot: f.slot,
-      x: f.x + f.facing * 44,
-      y: FLOOR_Y + f.y - 96,
+      beamPrefix: isBigBang ? 'bigbang' : 'kame',
+      x: f.x + f.facing * (isBigBang ? 56 : 44),
+      y: FLOOR_Y + f.y - (isBigBang ? 116 : 96),
       facing: f.facing,
-      length: 48,
+      length: 52,
       maxLength: 880,
-      height: 64,
+      height: isBigBang ? 70 : 64,
       age: 0,
       duration: move.active,
       hitCooldown: 0,
@@ -875,6 +877,7 @@ export class FightSimulation {
 
       // Continuous energy sparks along the beam
       if (b.age % 2 === 0) {
+        const isBigBang = b.beamPrefix === 'bigbang';
         const rx = b.x + b.facing * (Math.random() * b.length);
         this.particles.push({
           x: rx,
@@ -882,7 +885,13 @@ export class FightSimulation {
           vx: b.facing * (3 + Math.random() * 5),
           vy: (Math.random() - 0.5) * 3,
           size: 4 + Math.random() * 5,
-          color: Math.random() < 0.5 ? '#ffffff' : '#38bdf8',
+          color: isBigBang
+            ? Math.random() < 0.45
+              ? '#f5d0fe'
+              : '#a855f7'
+            : Math.random() < 0.5
+            ? '#ffffff'
+            : '#38bdf8',
           alpha: 0.95,
           life: 0,
           maxLife: 10,

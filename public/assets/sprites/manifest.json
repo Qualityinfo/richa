@@ -472,6 +472,34 @@
       "h": 72,
       "anchorX": 73,
       "footY": 36
+    },
+    "bigbang_beam_1": {
+      "src": "./assets/sprites/vfx/bigbang_beam_1.png",
+      "w": 64,
+      "h": 76,
+      "anchorX": 0,
+      "footY": 38
+    },
+    "bigbang_head_1": {
+      "src": "./assets/sprites/vfx/bigbang_head_1.png",
+      "w": 84,
+      "h": 92,
+      "anchorX": 42,
+      "footY": 46
+    },
+    "bigbang_beam_2": {
+      "src": "./assets/sprites/vfx/bigbang_beam_2.png",
+      "w": 64,
+      "h": 76,
+      "anchorX": 0,
+      "footY": 38
+    },
+    "bigbang_head_2": {
+      "src": "./assets/sprites/vfx/bigbang_head_2.png",
+      "w": 84,
+      "h": 92,
+      "anchorX": 42,
+      "footY": 46
     }
   },
   "lula": {
@@ -1003,6 +1031,190 @@
       "h": 162,
       "anchorX": 87,
       "footY": 161
+    }
+  },
+  "vegeta": {
+    "idle_1": {
+      "src": "./assets/sprites/vegeta/idle_1.png",
+      "w": 122,
+      "h": 186,
+      "anchorX": 56,
+      "footY": 185
+    },
+    "idle_2": {
+      "src": "./assets/sprites/vegeta/idle_2.png",
+      "w": 120,
+      "h": 178,
+      "anchorX": 55,
+      "footY": 177
+    },
+    "walk_1": {
+      "src": "./assets/sprites/vegeta/walk_1.png",
+      "w": 114,
+      "h": 187,
+      "anchorX": 52,
+      "footY": 186
+    },
+    "walk_2": {
+      "src": "./assets/sprites/vegeta/walk_2.png",
+      "w": 121,
+      "h": 188,
+      "anchorX": 55,
+      "footY": 187
+    },
+    "walk_3": {
+      "src": "./assets/sprites/vegeta/walk_3.png",
+      "w": 120,
+      "h": 185,
+      "anchorX": 54,
+      "footY": 184
+    },
+    "walk_4": {
+      "src": "./assets/sprites/vegeta/walk_4.png",
+      "w": 118,
+      "h": 181,
+      "anchorX": 53,
+      "footY": 180
+    },
+    "walk_5": {
+      "src": "./assets/sprites/vegeta/walk_5.png",
+      "w": 114,
+      "h": 188,
+      "anchorX": 52,
+      "footY": 187
+    },
+    "walk_6": {
+      "src": "./assets/sprites/vegeta/walk_6.png",
+      "w": 122,
+      "h": 189,
+      "anchorX": 56,
+      "footY": 188
+    },
+    "light_punch": {
+      "src": "./assets/sprites/vegeta/light_punch.png",
+      "w": 159,
+      "h": 184,
+      "anchorX": 64,
+      "footY": 183
+    },
+    "heavy_punch": {
+      "src": "./assets/sprites/vegeta/heavy_punch.png",
+      "w": 162,
+      "h": 175,
+      "anchorX": 72,
+      "footY": 174
+    },
+    "light_kick": {
+      "src": "./assets/sprites/vegeta/light_kick.png",
+      "w": 154,
+      "h": 188,
+      "anchorX": 62,
+      "footY": 187
+    },
+    "heavy_kick": {
+      "src": "./assets/sprites/vegeta/heavy_kick.png",
+      "w": 191,
+      "h": 183,
+      "anchorX": 79,
+      "footY": 182
+    },
+    "guard": {
+      "src": "./assets/sprites/vegeta/guard.png",
+      "w": 121,
+      "h": 186,
+      "anchorX": 56,
+      "footY": 185
+    },
+    "crouch_guard": {
+      "src": "./assets/sprites/vegeta/crouch_guard.png",
+      "w": 112,
+      "h": 164,
+      "anchorX": 55,
+      "footY": 163
+    },
+    "hit": {
+      "src": "./assets/sprites/vegeta/hit.png",
+      "w": 136,
+      "h": 175,
+      "anchorX": 64,
+      "footY": 174
+    },
+    "knockdown": {
+      "src": "./assets/sprites/vegeta/knockdown.png",
+      "w": 169,
+      "h": 136,
+      "anchorX": 74,
+      "footY": 135
+    },
+    "ko": {
+      "src": "./assets/sprites/vegeta/ko.png",
+      "w": 176,
+      "h": 61,
+      "anchorX": 94,
+      "footY": 60
+    },
+    "crouch": {
+      "src": "./assets/sprites/vegeta/crouch.png",
+      "w": 117,
+      "h": 151,
+      "anchorX": 54,
+      "footY": 150
+    },
+    "crouch_punch": {
+      "src": "./assets/sprites/vegeta/crouch_punch.png",
+      "w": 145,
+      "h": 151,
+      "anchorX": 60,
+      "footY": 150
+    },
+    "crouch_kick": {
+      "src": "./assets/sprites/vegeta/crouch_kick.png",
+      "w": 151,
+      "h": 141,
+      "anchorX": 58,
+      "footY": 140
+    },
+    "jump": {
+      "src": "./assets/sprites/vegeta/jump.png",
+      "w": 110,
+      "h": 174,
+      "anchorX": 51,
+      "footY": 173
+    },
+    "jump_punch": {
+      "src": "./assets/sprites/vegeta/jump_punch.png",
+      "w": 152,
+      "h": 166,
+      "anchorX": 66,
+      "footY": 165
+    },
+    "jump_kick": {
+      "src": "./assets/sprites/vegeta/jump_kick.png",
+      "w": 163,
+      "h": 151,
+      "anchorX": 56,
+      "footY": 150
+    },
+    "special_1": {
+      "src": "./assets/sprites/vegeta/special_1.png",
+      "w": 134,
+      "h": 186,
+      "anchorX": 63,
+      "footY": 185
+    },
+    "special_2": {
+      "src": "./assets/sprites/vegeta/special_2.png",
+      "w": 156,
+      "h": 186,
+      "anchorX": 63,
+      "footY": 185
+    },
+    "victory": {
+      "src": "./assets/sprites/vegeta/victory.png",
+      "w": 95,
+      "h": 194,
+      "anchorX": 47,
+      "footY": 193
     }
   }
 }
