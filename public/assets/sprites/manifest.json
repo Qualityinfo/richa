@@ -500,6 +500,20 @@
       "h": 92,
       "anchorX": 42,
       "footY": 46
+    },
+    "knife_1": {
+      "src": "./assets/sprites/vfx/knife_1.png",
+      "w": 76,
+      "h": 28,
+      "anchorX": 49,
+      "footY": 14
+    },
+    "knife_2": {
+      "src": "./assets/sprites/vfx/knife_2.png",
+      "w": 76,
+      "h": 28,
+      "anchorX": 49,
+      "footY": 14
     }
   },
   "lula": {
@@ -1215,6 +1229,183 @@
       "h": 194,
       "anchorX": 47,
       "footY": 193
+    }
+  },
+  "orlando": {
+    "walk_1": {
+      "src": "./assets/sprites/orlando/walk_1.png",
+      "w": 145,
+      "h": 200,
+      "anchorX": 65,
+      "footY": 199
+    },
+    "walk_2": {
+      "src": "./assets/sprites/orlando/walk_2.png",
+      "w": 132,
+      "h": 198,
+      "anchorX": 67,
+      "footY": 197
+    },
+    "walk_3": {
+      "src": "./assets/sprites/orlando/walk_3.png",
+      "w": 99,
+      "h": 201,
+      "anchorX": 49,
+      "footY": 200
+    },
+    "walk_4": {
+      "src": "./assets/sprites/orlando/walk_4.png",
+      "w": 137,
+      "h": 199,
+      "anchorX": 66,
+      "footY": 198
+    },
+    "walk_5": {
+      "src": "./assets/sprites/orlando/walk_5.png",
+      "w": 134,
+      "h": 199,
+      "anchorX": 71,
+      "footY": 198
+    },
+    "walk_6": {
+      "src": "./assets/sprites/orlando/walk_6.png",
+      "w": 101,
+      "h": 201,
+      "anchorX": 49,
+      "footY": 200
+    },
+    "crouch": {
+      "src": "./assets/sprites/orlando/crouch.png",
+      "w": 124,
+      "h": 162,
+      "anchorX": 61,
+      "footY": 161
+    },
+    "crouch_punch": {
+      "src": "./assets/sprites/orlando/crouch_punch.png",
+      "w": 165,
+      "h": 162,
+      "anchorX": 66,
+      "footY": 161
+    },
+    "crouch_kick": {
+      "src": "./assets/sprites/orlando/crouch_kick.png",
+      "w": 187,
+      "h": 157,
+      "anchorX": 74,
+      "footY": 156
+    },
+    "jump": {
+      "src": "./assets/sprites/orlando/jump.png",
+      "w": 116,
+      "h": 196,
+      "anchorX": 56,
+      "footY": 195
+    },
+    "jump_punch": {
+      "src": "./assets/sprites/orlando/jump_punch.png",
+      "w": 158,
+      "h": 189,
+      "anchorX": 66,
+      "footY": 188
+    },
+    "jump_kick": {
+      "src": "./assets/sprites/orlando/jump_kick.png",
+      "w": 187,
+      "h": 177,
+      "anchorX": 80,
+      "footY": 176
+    },
+    "guard": {
+      "src": "./assets/sprites/orlando/guard.png",
+      "w": 136,
+      "h": 198,
+      "anchorX": 71,
+      "footY": 197
+    },
+    "crouch_guard": {
+      "src": "./assets/sprites/orlando/crouch_guard.png",
+      "w": 105,
+      "h": 151,
+      "anchorX": 53,
+      "footY": 150
+    },
+    "hit": {
+      "src": "./assets/sprites/orlando/hit.png",
+      "w": 139,
+      "h": 189,
+      "anchorX": 67,
+      "footY": 188
+    },
+    "light_punch": {
+      "src": "./assets/sprites/orlando/light_punch.png",
+      "w": 171,
+      "h": 198,
+      "anchorX": 75,
+      "footY": 197
+    },
+    "heavy_punch": {
+      "src": "./assets/sprites/orlando/heavy_punch.png",
+      "w": 204,
+      "h": 190,
+      "anchorX": 79,
+      "footY": 189
+    },
+    "light_kick": {
+      "src": "./assets/sprites/orlando/light_kick.png",
+      "w": 183,
+      "h": 200,
+      "anchorX": 78,
+      "footY": 199
+    },
+    "idle_2": {
+      "src": "./assets/sprites/orlando/idle_2.png",
+      "w": 128,
+      "h": 186,
+      "anchorX": 64,
+      "footY": 185
+    },
+    "heavy_kick": {
+      "src": "./assets/sprites/orlando/heavy_kick.png",
+      "w": 183,
+      "h": 188,
+      "anchorX": 71,
+      "footY": 187
+    },
+    "special_1": {
+      "src": "./assets/sprites/orlando/special_1.png",
+      "w": 149,
+      "h": 168,
+      "anchorX": 68,
+      "footY": 167
+    },
+    "special_2": {
+      "src": "./assets/sprites/orlando/special_2.png",
+      "w": 188,
+      "h": 173,
+      "anchorX": 96,
+      "footY": 172
+    },
+    "ko": {
+      "src": "./assets/sprites/orlando/ko.png",
+      "w": 201,
+      "h": 67,
+      "anchorX": 101,
+      "footY": 66
+    },
+    "victory": {
+      "src": "./assets/sprites/orlando/victory.png",
+      "w": 98,
+      "h": 197,
+      "anchorX": 46,
+      "footY": 196
+    },
+    "idle_1": {
+      "src": "./assets/sprites/orlando/idle_1.png",
+      "w": 133,
+      "h": 193,
+      "anchorX": 68,
+      "footY": 192
     }
   }
 }

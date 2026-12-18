@@ -1,4 +1,4 @@
-export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan' | 'vegeta';
+export type FighterId = 'kenji' | 'kuro' | 'lula' | 'goku' | 'khazan' | 'vegeta' | 'orlando';
 export type ArenaId = 'dojo' | 'rooftop';
 export type GameMode = 'cpu' | 'versus' | 'training' | 'online';
 export type ScreenState = 'title' | 'select' | 'lobby' | 'vs' | 'fight' | 'result';
@@ -101,6 +101,7 @@ export interface MoveData {
   cancelableInto: MoveType[];
   isProjectile?: boolean;
   isBeam?: boolean;
+  isComboRush?: boolean;
   dashSpeed?: number;
   knockdown?: boolean;
   isCrouch?: boolean;
@@ -197,7 +198,7 @@ export interface FighterRuntime {
 export interface Projectile {
   id: number;
   ownerSlot: 0 | 1;
-  spritePrefix: 'hadou' | 'imposto' | 'crimson';
+  spritePrefix: 'hadou' | 'imposto' | 'crimson' | 'knife';
   x: number;
   y: number;
   vx: number;

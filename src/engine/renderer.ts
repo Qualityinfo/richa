@@ -222,6 +222,28 @@ export class ArcadeRenderer {
           const pulse = Math.sin(f.actionFrame * 0.9) * 0.04;
           return { pose: 'special_1', offsetX: -8, scaleX: 1 + pulse, scaleY: 1 - pulse };
         }
+        // Orlando's Multi-Hit Knife Flurry -> Brutal Finisher Kick!
+        if (move.isComboRush) {
+          const flurryEnd = move.startup + 21;
+          if (f.actionFrame < flurryEnd) {
+            const alt = Math.floor(f.actionFrame / 3) % 2 === 0;
+            return {
+              pose: alt ? 'special_2' : 'light_punch',
+              offsetX: alt ? 12 : 6,
+              slashArc: alt ? 'heavy' : 'light',
+            };
+          }
+          const recStart = move.startup + move.active;
+          const ease =
+            f.actionFrame >= recStart
+              ? Math.max(0, 1 - (f.actionFrame - recStart) / Math.max(1, move.recovery))
+              : 1;
+          return {
+            pose: 'heavy_kick',
+            offsetX: 16 * ease,
+            scaleX: 1 + 0.07 * ease,
+          };
+        }
         const recStart = move.startup + move.active;
         const ease =
           f.actionFrame >= recStart
@@ -584,29 +606,33 @@ export class ArcadeRenderer {
     ctx.save();
     ctx.imageSmoothingEnabled = false;
 
-    const frameIdx = (Math.floor(p.age / 4) % 3) + 1;
-    const sprite = this.assets.vfx[`${p.spritePrefix}_${frameIdx}`];
-    const dir = Math.sign(p.vx) || 1;
     const isImposto = p.spritePrefix === 'imposto';
     const isCrimson = p.spritePrefix === 'crimson';
+    const isKnife = p.spritePrefix === 'knife';
+    const frameCount = isKnife ? 2 : 3;
+    const frameIdx = (Math.floor(p.age / 4) % frameCount) + 1;
+    const sprite = this.assets.vfx[`${p.spritePrefix}_${frameIdx}`];
+    const dir = Math.sign(p.vx) || 1;
 
     if (sprite) {
-      // Subtle ambient energy halo behind the crisp pixel sprite
-      const grad = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.radius * 1.65);
-      if (isImposto) {
-        grad.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
-        grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-      } else if (isCrimson) {
-        grad.addColorStop(0, 'rgba(244, 63, 94, 0.65)');
-        grad.addColorStop(1, 'rgba(88, 28, 135, 0)');
-      } else {
-        grad.addColorStop(0, 'rgba(125, 211, 252, 0.55)');
-        grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+      if (!isKnife) {
+        // Subtle ambient energy halo behind energy projectiles
+        const grad = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.radius * 1.65);
+        if (isImposto) {
+          grad.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        } else if (isCrimson) {
+          grad.addColorStop(0, 'rgba(244, 63, 94, 0.65)');
+          grad.addColorStop(1, 'rgba(88, 28, 135, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(125, 211, 252, 0.55)');
+          grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 1.65, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius * 1.65, 0, Math.PI * 2);
-      ctx.fill();
 
       // Dedicated 16-bit animated projectile sprite
       // Keep "IMPOSTO" text readable left-to-right even when fired leftward!
@@ -1029,16 +1055,16 @@ export class ArcadeRenderer {
       3
     );
 
-    // Fighter buttons (6 fighters in crisp 3x2 arcade grid!)
-    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan', 'vegeta'];
+    // Fighter buttons (7 fighters in crisp 4+3 arcade grid!)
+    const roster: FighterId[] = ['kenji', 'kuro', 'lula', 'goku', 'khazan', 'vegeta', 'orlando'];
     roster.forEach((fid, idx) => {
-      const boxW = 90;
+      const boxW = 70;
       const boxH = 44;
-      const gapX = 8;
+      const gapX = 6;
       const gapY = 8;
-      const isRow2 = idx >= 3;
-      const rowCols = 3;
-      const colInRow = isRow2 ? idx - 3 : idx;
+      const isRow2 = idx >= 4;
+      const rowCols = isRow2 ? 3 : 4;
+      const colInRow = isRow2 ? idx - 4 : idx;
       const rowW = rowCols * boxW + (rowCols - 1) * gapX;
       const bx = Math.round(cx - rowW / 2 + colInRow * (boxW + gapX));
       const by = isRow2 ? 116 + boxH + gapY : 116;
@@ -1052,7 +1078,7 @@ export class ArcadeRenderer {
       ctx.strokeRect(bx, by, boxW, boxH);
       ctx.restore();
 
-      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 16, 9, '#ffffff', 'center', '#000', 3);
+      this.drawText(FIGHTERS[fid].name, bx + boxW / 2, by + 16, 7.5, '#ffffff', 'center', '#000', 3);
       this.drawText(
         isP1 && isP2 ? 'P1/P2' : isP1 ? 'P1' : isP2 ? 'P2' : '',
         bx + boxW / 2,

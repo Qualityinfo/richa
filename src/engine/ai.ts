@@ -150,7 +150,10 @@ export class CpuAI {
         triggerSpecial = true;
         return { snap, triggerSpecial };
       }
-      if (me.config.id === 'kuro' && dist < 290) {
+      if (
+        (me.config.id === 'kuro' || me.config.id === 'orlando') &&
+        dist < 290
+      ) {
         this.wantSpecial = false;
         triggerSpecial = true;
         return { snap, triggerSpecial };

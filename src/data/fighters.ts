@@ -11,6 +11,7 @@ interface FighterMoveTuning {
   damageMult?: number;
   reachBonus?: number;
   heavyPunchLabel?: string;
+  heavyPunchProjectile?: boolean;
   special: Omit<MoveData, 'id' | 'spritePose' | 'hitHeight' | 'cancelableInto'>;
 }
 
@@ -66,6 +67,7 @@ export function buildStandardMoveSet(t: FighterMoveTuning): Record<MoveType, Mov
       meterCost: 0,
       hitbox: { ox: 28, oy: -148, w: 94 + reach, h: 44 },
       cancelableInto: ['special'],
+      isProjectile: t.heavyPunchProjectile,
     },
     light_kick: {
       id: 'light_kick',
@@ -506,6 +508,45 @@ export const FIGHTERS: Record<FighterId, FighterConfig> = {
         meterCost: 100,
         hitbox: { ox: 46, oy: -136, w: 820, h: 72 },
         isBeam: true,
+      },
+    }),
+  },
+  orlando: {
+    id: 'orlando',
+    name: 'ORLANDO',
+    title: 'MESTRE DAS FACAS',
+    specialName: 'COMBO FACA + CHUTE BRUTAL (↓↘→+ATK)',
+    accentColor: '#ef4444',
+    secondaryColor: '#e2e8f0',
+    maxHp: 990,
+    walkSpeed: 4.8,
+    backWalkSpeed: 3.8,
+    jumpVelocity: -16.6,
+    gravity: 0.86,
+    scale: 0.96,
+    moves: buildStandardMoveSet({
+      speedOffset: -1,
+      damageMult: 1.0,
+      reachBonus: 4,
+      heavyPunchLabel: 'LANÇAR FACA',
+      heavyPunchProjectile: true,
+      special: {
+        label: 'FÚRIA DA LÂMINA!',
+        startup: 10,
+        active: 36,
+        recovery: 18,
+        damage: 28, // 4 knife slashes (112) + 82 brutal finisher kick = 194 total!
+        chipDamage: 8,
+        hitstun: 22,
+        blockstun: 14,
+        hitstop: 4,
+        pushback: 4,
+        meterGainHit: 0,
+        meterGainBlock: 0,
+        meterCost: 100,
+        hitbox: { ox: 14, oy: -150, w: 108, h: 86 },
+        isComboRush: true,
+        dashSpeed: 12.5,
       },
     }),
   },
